@@ -2,25 +2,21 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="797"
-    android:viewportHeight="797">
+    android:viewportWidth="108"
+    android:viewportHeight="108">
     <group
-        android:translateX="142.25"
-        android:translateY="141.25">
+        android:scaleX="0.038649"
+        android:scaleY="0.038649"
+        android:translateX="16.6648"
+        android:translateY="16.6648">
         <path
-            android:fillColor="@color/launcher_monet_cloud"
-            android:pathData="M135.18632414093312,353.03568864904787 A57.213544329535864,57.213544329535864 0 0 1 114.97,242.30 A7,7 0 0 0 119.21,237.76 A64.92457415262467,64.92457415262467 0 0 1 184.32,191.56 A7,7 0 0 0 191.22,186.94 A97.28536089766646,97.28536089766646 0 0 1 378.93,234.73 A2.5019895631203406,2.5019895631203406 0 0 0 381.55,237.62 A57.76450254354398,57.76450254354398 0 1 1 385.10,353.04 Z" />
-        <group>
-            <clip-path android:pathData="M139.673,299.101 A5.631220521461931,5.631220521461931 0 0 1 139.521,288.524 L392.966,191.729 A4.041110634282775,4.041110634282775 0 0 1 398.002,197.352 L301.641,384.686 A8.072637105268154,8.072637105268154 0 0 1 288.888,386.834 L255.258,354.737 L216.011,381.148 A1.2171990229689647,1.2171990229689647 0 0 1 214.183,380.541 L192.051,317.401 Z" />
-            <path
-                android:fillColor="@color/launcher_monet_plane"
-                android:pathData="M139.673,299.101 A5.631220521461931,5.631220521461931 0 0 1 139.521,288.524 L392.966,191.729 A4.041110634282775,4.041110634282775 0 0 1 398.002,197.352 L301.641,384.686 A8.072637105268154,8.072637105268154 0 0 1 288.888,386.834 L255.258,354.737 L216.011,381.148 A1.2171990229689647,1.2171990229689647 0 0 1 214.183,380.541 L192.051,317.401 Z" />
-            <path
-                android:fillColor="@color/launcher_monet_fold"
-                android:pathData="M191.005,319.078 L214.704,382.028 L230.312,332.116 L378.721,208.418 A1.8,1.8 0 0 0 376.629,205.500 Z" />
-            <path
-                android:fillColor="@color/launcher_monet_under"
-                android:pathData="M214.704,382.028 L230.312,332.116 L255.258,354.737 Z" />
-        </group>
+            android:fillColor="@color/launcher_monet_top"
+            android:pathData="M1430,351 L948.5,351 A446.5,446.5 0 0 0 948.5,1244 L968,1244 A100,100 0 0 0 968,1044 A246,246 0 0 1 969,552 L1278,552 Z" />
+        <path
+            android:fillColor="@color/launcher_monet_bottom"
+            android:pathData="M502,1581 L983.5,1581 A446.5,446.5 0 0 0 983.5,688 L964,688 A100,100 0 0 0 964,888 A246,246 0 0 1 963,1380 L654,1380 Z" />
+        <path
+            android:fillColor="@color/launcher_monet_shade"
+            android:pathData="M1410,1265 A446.5,446.5 0 0 1 983.5,1581 L502,1581 L654,1380 L963,1380 A246,246 0 0 0 1162,1279 Z" />
     </group>
 </vector>
