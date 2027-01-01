@@ -22,7 +22,7 @@ data class DriveChannel(
 
     /** The part the user chose, empty for a drive that was never named. */
     val label: String
-        get() = title.removePrefix(DRIVE_PREFIX).trim()
+        get() = labelOf(title)
 
     val activeBackupFolders: Set<String>
         get() = backupFolders - pausedBackupFolders
@@ -36,7 +36,22 @@ data class DriveChannel(
     companion object {
         const val DRIVE_PREFIX = "ShobatDrive"
 
+        /** Drives made by TeleDrive, which share the channel format, keep this title. */
+        const val TELEDRIVE_PREFIX = "TeleDrive"
+
+        val PREFIXES = listOf(DRIVE_PREFIX, TELEDRIVE_PREFIX)
+
+        fun isUnnamedDrive(title: String): Boolean = title in PREFIXES
+
+        fun isDriveTitle(title: String): Boolean =
+            PREFIXES.any { title == it || title.startsWith("$it ") }
+
+        fun labelOf(title: String): String {
+            val prefix = PREFIXES.firstOrNull { title.startsWith(it) } ?: return title.trim()
+            return title.removePrefix(prefix).trim()
+        }
+
         fun displayNameOf(title: String): String =
-            title.removePrefix(DRIVE_PREFIX).trim().ifEmpty { DRIVE_PREFIX }
+            labelOf(title).ifEmpty { title.trim().ifEmpty { DRIVE_PREFIX } }
     }
 }

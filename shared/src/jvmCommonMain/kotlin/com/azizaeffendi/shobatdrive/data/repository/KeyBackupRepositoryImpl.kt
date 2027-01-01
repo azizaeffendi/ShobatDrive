@@ -259,7 +259,7 @@ class KeyBackupRepositoryImpl(
 
     companion object {
         private const val TAG = "KeyBackupRepository"
-        const val BACKUP_MARKER = "#shobatdrive-keybackup"
+        const val BACKUP_MARKER = "#teledrive-keybackup"
         const val OWN_KEY_MARKER = "#drivekey"
         private const val PAGE_SIZE = 100
         private const val MAX_PAGES = 200

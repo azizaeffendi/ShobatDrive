@@ -21,7 +21,7 @@ data class RemoteFolderState(
 
     companion object {
         const val VERSION = 1
-        const val FILE_NAME = "shobatdrive.folders.json"
-        const val MARKER = "#shobatdrive-folders"
+        const val FILE_NAME = "teledrive.folders.json"
+        const val MARKER = "#teledrive-folders"
     }
 }

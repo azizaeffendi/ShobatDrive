@@ -9,6 +9,7 @@ import com.azizaeffendi.shobatdrive.BuildConfig
 import com.azizaeffendi.shobatdrive.core.common.SafeLog
 import com.azizaeffendi.shobatdrive.core.common.runCatchingCancellable
 import com.azizaeffendi.shobatdrive.domain.model.Country
+import com.azizaeffendi.shobatdrive.domain.model.DriveChannel
 import com.azizaeffendi.shobatdrive.domain.model.LinkMetadata
 import java.util.concurrent.ConcurrentHashMap
 import java.io.File
@@ -22,6 +23,7 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
@@ -702,16 +704,10 @@ class TdLibTelegramClient(
     }
 
     private fun driveTitle(label: String): String {
-        val trimmed = label.trim()
-            .removePrefix(STORAGE_CHAT_TITLE)
-            .trim()
-            .take(MAX_LABEL_LENGTH)
+        val trimmed = DriveChannel.labelOf(label.trim()).take(MAX_LABEL_LENGTH)
 
         return if (trimmed.isEmpty()) STORAGE_CHAT_TITLE else "$STORAGE_CHAT_TITLE $trimmed"
     }
-
-    private fun isDriveTitle(title: String): Boolean =
-        title == STORAGE_CHAT_TITLE || title.startsWith("$STORAGE_CHAT_TITLE ")
 
     private suspend fun awaitAuthorized() {
         if (_authState.value == TelegramAuthState.Ready) return
@@ -744,10 +740,12 @@ class TdLibTelegramClient(
     }
 
     private suspend fun everyChatId(): Set<Long> = coroutineScope {
-        val searched = async {
-            runCatchingCancellable {
-                send(TdApi.SearchChatsOnServer(STORAGE_CHAT_TITLE, CHAT_SEARCH_LIMIT))
-            }.getOrNull()
+        val searched = DriveChannel.PREFIXES.map { title ->
+            async {
+                runCatchingCancellable {
+                    send(TdApi.SearchChatsOnServer(title, CHAT_SEARCH_LIMIT))
+                }.getOrNull()
+            }
         }
 
         val listed = listOf(TdApi.ChatListMain(), TdApi.ChatListArchive()).flatMap { chatList ->
@@ -756,7 +754,7 @@ class TdLibTelegramClient(
         }
 
         SafeLog.d(TAG, "Drive discovery read ${listed.size} chats")
-        searched.await()?.chatIds?.toSet().orEmpty() + listed
+        searched.awaitAll().flatMap { it?.chatIds?.toList().orEmpty() }.toSet() + listed
     }
 
     private suspend fun validateCandidates(candidates: Set<Long>): List<StorageChannel> =
@@ -771,7 +769,7 @@ class TdLibTelegramClient(
                 val supergroup = send(TdApi.GetSupergroup(type.supergroupId))
                 if (!supergroup.isOwnPrivate()) return@nullIfInaccessible null
 
-                if (!isDriveTitle(chat.title)) {
+                if (!DriveChannel.isDriveTitle(chat.title)) {
                     val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
                     if (!fullInfo.description.contains(STORAGE_CHAT_MARKER)) {
                         return@nullIfInaccessible null
@@ -815,7 +813,7 @@ class TdLibTelegramClient(
 
         val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
         if (fullInfo.description.contains(STORAGE_CHAT_MARKER)) return@runCatching true
-        if (!isDriveTitle(chat.title)) return@runCatching false
+        if (!DriveChannel.isDriveTitle(chat.title)) return@runCatching false
         if (!isOwnPrivateChannel(type.supergroupId)) return@runCatching false
 
         writeMarker(chatId, fullInfo.description)
@@ -851,12 +849,14 @@ class TdLibTelegramClient(
     private suspend fun findStorageChat(): Long? {
         val candidates = LinkedHashSet<Long>()
 
-        runCatching { send(TdApi.SearchChatsOnServer(STORAGE_CHAT_TITLE, CHAT_SEARCH_LIMIT)) }
-            .onFailure { SafeLog.d(TAG, "Server chat search failed: ${it.message}") }
-            .getOrNull()?.chatIds?.forEach { candidates.add(it) }
-        runCatching { send(TdApi.SearchChats(STORAGE_CHAT_TITLE, CHAT_SEARCH_LIMIT)) }
-            .onFailure { SafeLog.d(TAG, "Local chat search failed: ${it.message}") }
-            .getOrNull()?.chatIds?.forEach { candidates.add(it) }
+        for (title in DriveChannel.PREFIXES) {
+            runCatching { send(TdApi.SearchChatsOnServer(title, CHAT_SEARCH_LIMIT)) }
+                .onFailure { SafeLog.d(TAG, "Server chat search failed: ${it.message}") }
+                .getOrNull()?.chatIds?.forEach { candidates.add(it) }
+            runCatching { send(TdApi.SearchChats(title, CHAT_SEARCH_LIMIT)) }
+                .onFailure { SafeLog.d(TAG, "Local chat search failed: ${it.message}") }
+                .getOrNull()?.chatIds?.forEach { candidates.add(it) }
+        }
 
         matchStorageChat(candidates)?.let { return it }
 
@@ -880,7 +880,7 @@ class TdLibTelegramClient(
             runCatching {
                 val chat = send(TdApi.GetChat(chatId))
                 val type = chat.type as? TdApi.ChatTypeSupergroup ?: return@runCatching null
-                if (!type.isChannel || chat.title != STORAGE_CHAT_TITLE) {
+                if (!type.isChannel || !DriveChannel.isUnnamedDrive(chat.title)) {
                     null
                 } else {
                     chatId to type.supergroupId
@@ -938,7 +938,7 @@ class TdLibTelegramClient(
         for (chatId in chatIds) {
             val adopted = runCatching {
                 val chat = send(TdApi.GetChat(chatId))
-                if (chat.title != STORAGE_CHAT_TITLE) return@runCatching null
+                if (!DriveChannel.isUnnamedDrive(chat.title)) return@runCatching null
                 val type = chat.type as? TdApi.ChatTypeSupergroup ?: return@runCatching null
                 if (!type.isChannel) return@runCatching null
                 if (!isOwnPrivateChannel(type.supergroupId)) return@runCatching null
@@ -1560,8 +1560,8 @@ class TdLibTelegramClient(
         private const val MAX_CHAT_LIST_PAGES = 1_000
         private const val CHAT_LIST_UNFINISHED_CODE = 500
         private val INTERNAL_DOCUMENT_NAMES = listOf(
-            "shobatdrive.folders.json",
-            "shobatdrive.keybackup"
+            "teledrive.folders.json",
+            "teledrive.keybackup"
         )
         private const val HISTORY_RETRIES = 3
         private const val HISTORY_RETRY_MS = 400L
@@ -1569,10 +1569,10 @@ class TdLibTelegramClient(
         private const val PHOTO_UPDATE_WAIT_MS = 15_000L
         private const val PHOTO_UPDATE_POLL_MS = 500L
         private const val MAX_LABEL_LENGTH = 48
-        private const val STORAGE_CHAT_TITLE = "ShobatDrive"
+        private const val STORAGE_CHAT_TITLE = DriveChannel.DRIVE_PREFIX
         private const val CLOSE_WAIT_LIMIT_MS = 5_000L
         private const val PREVIEW_PRIORITY = 1
-        const val STORAGE_CHAT_MARKER = "#shobatdrive-storage"
+        const val STORAGE_CHAT_MARKER = "#teledrive-storage"
     }
 }
 

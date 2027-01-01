@@ -781,8 +781,8 @@ class SyncRepositoryImpl(
 
     companion object {
         private const val TAG = "SyncRepository"
-        private const val KEY_BACKUP_MARKER = "#shobatdrive-keybackup"
-        private const val ICON_MARKER = "#shobatdrive-icon"
+        private const val KEY_BACKUP_MARKER = "#teledrive-keybackup"
+        private const val ICON_MARKER = "#teledrive-icon"
         private const val PAGE_SIZE = 100
         private const val MAX_PAGES = 2000
         private const val SQL_BATCH = 500

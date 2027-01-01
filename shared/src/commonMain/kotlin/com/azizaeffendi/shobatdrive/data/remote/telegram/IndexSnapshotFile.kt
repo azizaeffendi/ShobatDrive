@@ -12,7 +12,7 @@ data class IndexSnapshotFile(
 
     companion object {
         const val VERSION = 1
-        const val FILE_NAME = "shobatdrive.index.json.gz"
-        const val MARKER = "#shobatdrive-index"
+        const val FILE_NAME = "teledrive.index.json.gz"
+        const val MARKER = "#teledrive-index"
     }
 }

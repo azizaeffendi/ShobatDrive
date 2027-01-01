@@ -98,6 +98,6 @@ class KeyBackupCodec(
         private const val SCOPE_DRIVE: Byte = 1
         private const val SALT_LENGTH = 16
         private const val MAX_HINT_LENGTH = 128
-        const val BACKUP_FILE_NAME = "shobatdrive.keybackup"
+        const val BACKUP_FILE_NAME = "teledrive.keybackup"
     }
 }

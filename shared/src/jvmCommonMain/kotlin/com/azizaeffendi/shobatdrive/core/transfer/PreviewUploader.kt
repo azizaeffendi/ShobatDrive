@@ -138,7 +138,7 @@ class PreviewUploader(
     }
 
     companion object {
-        const val ICON_CAPTION = "#shobatdrive-icon"
+        const val ICON_CAPTION = "#teledrive-icon"
 
         fun messageIdOf(iconFileId: String): Long? =
             iconFileId.substringAfter(":", "").toLongOrNull()
