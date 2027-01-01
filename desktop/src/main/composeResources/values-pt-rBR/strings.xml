@@ -1,7 +1,7 @@
 <resources>
     <!-- App-wide -->
-    <string name="app_name">TeleDrive</string>
-    <string name="app_already_running">O TeleDrive já está em execução.</string>
+    <string name="app_name">ShobatDrive</string>
+    <string name="app_already_running">O ShobatDrive já está em execução.</string>
 
     <!-- Navigation -->
     <string name="nav_files">Arquivos</string>
@@ -76,16 +76,16 @@
     <string name="transfer_error_verify_failed">O arquivo baixado não corresponde ao original. Tente baixá-lo novamente.</string>
     <string name="transfer_error_unexpected">A transferência parou por causa de um erro inesperado. Tente de novo.</string>
     <string name="transfer_error_destination_full">Não há espaço livre suficiente onde os downloads são salvos. São necessários %1$s.</string>
-    <string name="transfer_error_cache_full">Não há espaço livre suficiente para os arquivos temporários do TeleDrive. São necessários %1$s.</string>
-    <string name="tray_open">Abrir o TeleDrive</string>
+    <string name="transfer_error_cache_full">Não há espaço livre suficiente para os arquivos temporários do ShobatDrive. São necessários %1$s.</string>
+    <string name="tray_open">Abrir o ShobatDrive</string>
     <string name="tray_back_up_now">Fazer backup agora</string>
     <string name="tray_quit">Sair</string>
-    <string name="tray_running_title">O TeleDrive continua em execução</string>
+    <string name="tray_running_title">O ShobatDrive continua em execução</string>
     <string name="tray_running_message">Backups e transferências continuam em segundo plano. Use o ícone na bandeja para abrir ou sair.</string>
     <string name="tray_reason_transfers">Concluindo uploads e downloads</string>
     <string name="tray_reason_updates">Atualizando arquivos no Telegram</string>
     <string name="tray_reason_streaming">A mídia ainda está sendo transmitida</string>
-    <string name="tray_quits_when_done">O TeleDrive será encerrado quando isso terminar.</string>
+    <string name="tray_quits_when_done">O ShobatDrive será encerrado quando isso terminar.</string>
     <string name="tray_update_message">%1$s %2$s está pronto para download</string>
     <string name="tray_update_title">Atualização disponível</string>
 </resources>

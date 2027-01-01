@@ -1,0 +1,12 @@
+ShobatDrive
+Copyright 2027 azizaeffendi
+
+This product is a modified version of TeleDrive
+(https://github.com/Mahmud0808/TeleDrive),
+Copyright 2026 Mahmudul Hasan Khan (DrDisagree),
+licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+Changes made in ShobatDrive, starting from TeleDrive commit e88ff9cc:
+- Renamed the app, packages, files, storage markers and links
+- Replaced the app icon and the images that showed the old name
+- Removed the original author's donation and Telegram links

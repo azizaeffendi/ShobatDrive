@@ -44,7 +44,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TeleDrive"
+rootProject.name = "ShobatDrive"
 include(":android")
 include(":shared")
 include(":desktop")

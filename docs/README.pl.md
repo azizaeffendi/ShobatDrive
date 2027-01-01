@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Ikona TeleDrive">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Ikona ShobatDrive">
 
-# TeleDrive
+# ShobatDrive
 
 Twórz kopie zapasowe plików i przeglądaj je, używając prywatnego kanału Telegram jako magazynu.
 
@@ -14,8 +14,8 @@ Twórz kopie zapasowe plików i przeglądaj je, używając prywatnego kanału Te
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#wymagania)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+[![Release](https://img.shields.io/github/v/release/azizaeffendi/ShobatDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/azizaeffendi/ShobatDrive/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/azizaeffendi/ShobatDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/azizaeffendi/ShobatDrive/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
 <br><br>
 <a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
@@ -37,8 +37,8 @@ Twórz kopie zapasowe plików i przeglądaj je, używając prywatnego kanału Te
 
 ## O projekcie
 
-TeleDrive przechowuje Twoje pliki w prywatnym kanale Telegram na Twoim własnym
-koncie. Nie ma serwera TeleDrive ani konta, które trzeba u nas zakładać. Aplikacja
+ShobatDrive przechowuje Twoje pliki w prywatnym kanale Telegram na Twoim własnym
+koncie. Nie ma serwera ShobatDrive ani konta, które trzeba u nas zakładać. Aplikacja
 prowadzi lokalny indeks, dzięki czemu przeglądanie i wyszukiwanie są szybkie
 i działają offline.
 
@@ -70,10 +70,10 @@ szyfrowanie, transfery i całą warstwę UI, a wszystkie przeglądają ten sam d
 
 ### Windows
 
-Pobierz `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` ze [strony wydań](../../../releases) i
+Pobierz `ShobatDrive-<version>.msi` / `ShobatDrive-<version>.exe` ze [strony wydań](../../../releases) i
 uruchom go. Instaluje się dla bieżącego użytkownika bez pytania o uprawnienia
 administratora, dodaje skróty w menu Start i na pulpicie, a odinstalować go można
-w Ustawieniach Windows. Sesja i ustawienia są w `%APPDATA%\TeleDrive` i przetrwają
+w Ustawieniach Windows. Sesja i ustawienia są w `%APPDATA%\ShobatDrive` i przetrwają
 ponowną instalację.
 
 ### Linux (x86_64)
@@ -83,32 +83,32 @@ trzeba niczego doinstalowywać.
 
 **AppImage** (większość dystrybucji z 2022 roku lub nowszych)
 
-1. Pobierz `TeleDrive-<version>-x86_64.AppImage`.
+1. Pobierz `ShobatDrive-<version>-x86_64.AppImage`.
 2. Nadaj mu prawo wykonywania: prawy przycisk → **Właściwości** → **Zezwól na
-   uruchamianie pliku jako programu** albo `chmod +x TeleDrive-<version>-x86_64.AppImage`.
+   uruchamianie pliku jako programu** albo `chmod +x ShobatDrive-<version>-x86_64.AppImage`.
 3. Kliknij go dwukrotnie.
 
 **.deb** (Ubuntu 24.04, Debian 13 lub nowszy)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./shobatdrive_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./shobatdrive-<version>.x86_64.rpm
 ```
 
-Następnie otwórz TeleDrive z menu aplikacji.
+Następnie otwórz ShobatDrive z menu aplikacji.
 
-Sesja i ustawienia są w `~/.local/share/TeleDrive`.
+Sesja i ustawienia są w `~/.local/share/ShobatDrive`.
 
 ### macOS (Apple Silicon)
 
-Pobierz `TeleDrive-<version>.dmg` ze [strony wydań](../../../releases), otwórz
-go i przeciągnij TeleDrive do Aplikacji. Wersja działa tylko na Apple Silicon,
-bo natywna biblioteka Telegrama używana przez TeleDrive nie ma wersji na Maki
+Pobierz `ShobatDrive-<version>.dmg` ze [strony wydań](../../../releases), otwórz
+go i przeciągnij ShobatDrive do Aplikacji. Wersja działa tylko na Apple Silicon,
+bo natywna biblioteka Telegrama używana przez ShobatDrive nie ma wersji na Maki
 z procesorem Intel.
 
 Aplikacja nie jest podpisana identyfikatorem Apple Developer ID, więc Gatekeeper
@@ -116,10 +116,10 @@ blokuje ją przy pierwszym uruchomieniu. Usuń raz flagę kwarantanny, a od tej 
 będzie otwierać się normalnie:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/ShobatDrive.app
 ```
 
-Sesja i ustawienia są w `~/Library/Application Support/TeleDrive`.
+Sesja i ustawienia są w `~/Library/Application Support/ShobatDrive`.
 
 Podgląd multimediów działa od razu. Podobnie jak wersja na Windows, aplikacja ma
 własną kopię libVLC, więc nie trzeba niczego doinstalowywać. Jeśli kiedyś nie
@@ -134,11 +134,11 @@ architektury procesora, więc wybierz tę pasującą do urządzenia:
 
 | APK | Kiedy użyć |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | Prawie każdy telefon z ostatnich lat |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | Starsze urządzenia 32-bitowe |
-| `TeleDrive-<version>-x86_64-release.apk` | 64-bitowe emulatory i Chromebooki x86 |
-| `TeleDrive-<version>-x86-release.apk` | 32-bitowe x86, rzadkie poza starszymi emulatorami |
-| `TeleDrive-<version>-universal-release.apk` | Nie masz pewności albo instalujesz w nietypowym miejscu |
+| `ShobatDrive-<version>-arm64-v8a-release.apk` | Prawie każdy telefon z ostatnich lat |
+| `ShobatDrive-<version>-armeabi-v7a-release.apk` | Starsze urządzenia 32-bitowe |
+| `ShobatDrive-<version>-x86_64-release.apk` | 64-bitowe emulatory i Chromebooki x86 |
+| `ShobatDrive-<version>-x86-release.apk` | 32-bitowe x86, rzadkie poza starszymi emulatorami |
+| `ShobatDrive-<version>-universal-release.apk` | Nie masz pewności albo instalujesz w nietypowym miejscu |
 
 Wersja uniwersalna zawiera wszystkie architektury naraz, więc wybierz konkretną
 wersję, chyba że potrzebujesz rozwiązania awaryjnego. Większość tego rozmiaru
@@ -155,7 +155,7 @@ to TDLib, oficjalna biblioteka Telegrama, na której zbudowana jest aplikacja.
 Jak zdobyć dane: zaloguj się na [my.telegram.org](https://my.telegram.org),
 otwórz *API development tools* i wpisz nazwę aplikacji oraz nazwę skróconą.
 Wystarczy cokolwiek sensownego, a platforma i opis nie mają znaczenia. Strona
-pokaże wtedy **api_id** i **api_hash**, o które TeleDrive poprosi przy pierwszym
+pokaże wtedy **api_id** i **api_hash**, o które ShobatDrive poprosi przy pierwszym
 uruchomieniu.
 
 API ID i hash wpisujesz w działającej aplikacji, a są one przechowywane
@@ -167,8 +167,8 @@ Cię dotknąć.
 ## Pierwsze kroki
 
 ```bash
-git clone https://github.com/Mahmud0808/TeleDrive.git
-cd TeleDrive
+git clone https://github.com/azizaeffendi/ShobatDrive.git
+cd ShobatDrive
 ./gradlew :android:installDebug  # Android
 ./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
@@ -205,13 +205,13 @@ Android Studio. Wskaż buildowi pełne JDK właściwością `desktopJavaHome` w 
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` tworzy `desktop/build/deb/teledrive_<version>_amd64.deb`.
+`packageDebUser` tworzy `desktop/build/deb/shobatdrive_<version>_amd64.deb`.
 Osadza środowisko JVM przez jlink i deklaruje zależności Debiana, więc
-użytkownicy potrzebują tylko `sudo apt install ./teledrive_<version>_amd64.deb`.
+użytkownicy potrzebują tylko `sudo apt install ./shobatdrive_<version>_amd64.deb`.
 libVLC nie jest dołączany na Linuksie, zamiast tego instaluje się jako zależność pakietu.
 
 `packageAppImage` tworzy
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` z tego samego folderu
+`desktop/build/appimage/ShobatDrive-<version>-x86_64.AppImage` z tego samego folderu
 aplikacji i dołącza libVLC zainstalowany na maszynie budującej wraz z bibliotekami
 potrzebnymi jego wtyczkom. Uruchamia
 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
@@ -227,19 +227,19 @@ wydania są budowane na Ubuntu 22.04.
 ## Przenoszenie istniejących plików
 
 Masz już pliki w kanale, grupie albo w Zapisanych wiadomościach? Przekaż je do
-dysku utworzonego przez TeleDrive, a pojawią się w aplikacji po następnej
+dysku utworzonego przez ShobatDrive, a pojawią się w aplikacji po następnej
 synchronizacji. Przekazywanie odbywa się na serwerach Telegrama, więc nic nie jest
 ponownie pobierane ani przesyłane, a pliki dowolnego rozmiaru trafiają w kilka sekund.
 
-Zaznacz wiadomości w aplikacji Telegram, przekaż je do kanału TeleDrive, a potem
-pociągnij w dół w TeleDrive, aby odświeżyć.
+Zaznacz wiadomości w aplikacji Telegram, przekaż je do kanału ShobatDrive, a potem
+pociągnij w dół w ShobatDrive, aby odświeżyć.
 
 Czego się spodziewać po przekazanych plikach:
 
 - Uwzględniane są tylko wiadomości wysłane **jako dokumenty**. Zdjęcie lub film
   wysłane w zwykły sposób zostały skompresowane przez Telegram do wiadomości
   multimedialnej i są pomijane. Przekaż zamiast tego oryginalny plik.
-- **Podpisy są zastępowane.** TeleDrive zapisuje nazwę, folder i flagi każdego
+- **Podpisy są zastępowane.** ShobatDrive zapisuje nazwę, folder i flagi każdego
   pliku w podpisie, więc pierwsza zmiana nazwy, przeniesienie lub usunięcie do kosza
   nadpisuje tekst, który miała wiadomość.
 - **Suma kontrolna nie jest zapisywana**, bo plik nigdy nie jest odczytywany
@@ -291,7 +291,7 @@ tworzeniu ustaw podpowiedź i nie umieszczaj w niej hasła.
 ## Warto wiedzieć
 
 - Plik większy niż limit Telegrama na plik jest przechowywany jako kilka wiadomości,
-  więc w aplikacji Telegram widać części, a nie cały plik. Tylko TeleDrive składa
+  więc w aplikacji Telegram widać części, a nie cały plik. Tylko ShobatDrive składa
   go z powrotem.
 - Strumieniowanie weryfikuje odtwarzane ramki, a nie cały plik. Pobieranie sprawdza
   wszystko, więc używaj go, gdy integralność jest ważniejsza niż szybki start.
@@ -326,5 +326,5 @@ TDLib jest na licencji BSL-1.0. Gotowy wrapper dla Androida (`tdlibx/td`) jest n
 ---
 
 <div align="center">
-<sub>TeleDrive to niezależny projekt, niepowiązany z Telegramem ani przez niego nie wspierany.</sub>
+<sub>ShobatDrive to niezależny projekt, niepowiązany z Telegramem ani przez niego nie wspierany.</sub>
 </div>

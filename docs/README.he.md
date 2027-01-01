@@ -2,9 +2,9 @@
 
 <div align="center">
 
-<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="ShobatDrive icon">
 
-# TeleDrive
+# ShobatDrive
 
 גיבוי ועיון בקבצים שלך, עם ערוץ Telegram פרטי בתור אחסון.
 
@@ -14,8 +14,8 @@
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#דרישות)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
+[![Release](https://img.shields.io/github/v/release/azizaeffendi/ShobatDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/azizaeffendi/ShobatDrive/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/azizaeffendi/ShobatDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/azizaeffendi/ShobatDrive/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
 <br><br>
 <a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
@@ -39,8 +39,8 @@
 
 ## אודות
 
-TeleDrive שומר את הקבצים שלך בערוץ Telegram פרטי בחשבון שלך.
-אין שרת TeleDrive ואין צורך ליצור אצלנו חשבון. האפליקציה שומרת
+ShobatDrive שומר את הקבצים שלך בערוץ Telegram פרטי בחשבון שלך.
+אין שרת ShobatDrive ואין צורך ליצור אצלנו חשבון. האפליקציה שומרת
 אינדקס מקומי, כך שהעיון והחיפוש נשארים מהירים ועובדים גם במצב לא מקוון.
 
 בסיס קוד אחד של Compose Multiplatform מפיק את אפליקציית Android ואת אפליקציות
@@ -71,10 +71,10 @@ TeleDrive שומר את הקבצים שלך בערוץ Telegram פרטי בחש�
 
 ### Windows
 
-הורד את `TeleDrive-<version>.msi` (או `TeleDrive-<version>.exe`) מ[דף
+הורד את `ShobatDrive-<version>.msi` (או `ShobatDrive-<version>.exe`) מ[דף
 הגרסאות](../../../releases) והפעל אותו. ההתקנה היא למשתמש הנוכחי בלבד ולא דורשת
 הרשאות מנהל, מוסיפה קיצורי דרך לתפריט התחל ולשולחן העבודה, וההסרה נעשית מהגדרות
-Windows. ההתחברות וההגדרות שלך נמצאות ב-`%APPDATA%\TeleDrive` ונשמרות גם אחרי
+Windows. ההתחברות וההגדרות שלך נמצאות ב-`%APPDATA%\ShobatDrive` ונשמרות גם אחרי
 התקנה מחדש.
 
 ### Linux (x86_64)
@@ -84,41 +84,41 @@ Windows. ההתחברות וההגדרות שלך נמצאות ב-`%APPDATA%\Tel
 
 **AppImage** (רוב ההפצות מ-2022 ואילך)
 
-1. הורד את `TeleDrive-<version>-x86_64.AppImage`.
+1. הורד את `ShobatDrive-<version>-x86_64.AppImage`.
 2. הפוך אותו לקובץ הפעלה: לחיצה ימנית, **Properties**, ואז **Allow executing file as
-   program**, או `chmod +x TeleDrive-<version>-x86_64.AppImage`.
+   program**, או `chmod +x ShobatDrive-<version>-x86_64.AppImage`.
 3. לחץ עליו לחיצה כפולה.
 
 **.deb** (Ubuntu 24.04, Debian 13 ואילך)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./shobatdrive_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./shobatdrive-<version>.x86_64.rpm
 ```
 
-אחר כך פתח את TeleDrive מתפריט האפליקציות.
+אחר כך פתח את ShobatDrive מתפריט האפליקציות.
 
-ההתחברות וההגדרות שלך נמצאות ב-`~/.local/share/TeleDrive`.
+ההתחברות וההגדרות שלך נמצאות ב-`~/.local/share/ShobatDrive`.
 
 ### macOS (Apple Silicon)
 
-הורד את `TeleDrive-<version>.dmg` מ[דף הגרסאות](../../../releases), פתח אותו
-וגרור את TeleDrive אל Applications. הגרסה מיועדת ל-Apple Silicon בלבד, כי לספרייה
-המקורית של Telegram שבה TeleDrive משתמש אין גרסה למחשבי Mac עם Intel.
+הורד את `ShobatDrive-<version>.dmg` מ[דף הגרסאות](../../../releases), פתח אותו
+וגרור את ShobatDrive אל Applications. הגרסה מיועדת ל-Apple Silicon בלבד, כי לספרייה
+המקורית של Telegram שבה ShobatDrive משתמש אין גרסה למחשבי Mac עם Intel.
 
 האפליקציה לא חתומה ב-Apple Developer ID, ולכן Gatekeeper חוסם אותה בהפעלה
 הראשונה. הסר את סימון ההסגר פעם אחת, ומאז היא תיפתח כרגיל:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/ShobatDrive.app
 ```
 
-ההתחברות וההגדרות שלך נמצאות ב-`~/Library/Application Support/TeleDrive`.
+ההתחברות וההגדרות שלך נמצאות ב-`~/Library/Application Support/ShobatDrive`.
 
 התצוגה המקדימה של מדיה עובדת מיד. כמו בגרסת Windows, האפליקציה מגיעה עם
 עותק משלה של libVLC, כך שאין צורך להתקין שום דבר נוסף. אם הוא לא נטען, נעשה
@@ -133,11 +133,11 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 
 | APK | מתי להשתמש |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | כמעט כל טלפון מהשנים האחרונות |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | מכשירי 32 ביט ישנים יותר |
-| `TeleDrive-<version>-x86_64-release.apk` | אמולטורים של 64 ביט ומכשירי Chromebook עם x86 |
-| `TeleDrive-<version>-x86-release.apk` | x86 של 32 ביט, נדיר מחוץ לאמולטורים ישנים |
-| `TeleDrive-<version>-universal-release.apk` | כשלא בטוחים, או בהתקנה על מכשיר לא שגרתי |
+| `ShobatDrive-<version>-arm64-v8a-release.apk` | כמעט כל טלפון מהשנים האחרונות |
+| `ShobatDrive-<version>-armeabi-v7a-release.apk` | מכשירי 32 ביט ישנים יותר |
+| `ShobatDrive-<version>-x86_64-release.apk` | אמולטורים של 64 ביט ומכשירי Chromebook עם x86 |
+| `ShobatDrive-<version>-x86-release.apk` | x86 של 32 ביט, נדיר מחוץ לאמולטורים ישנים |
+| `ShobatDrive-<version>-universal-release.apk` | כשלא בטוחים, או בהתקנה על מכשיר לא שגרתי |
 
 גרסת universal כוללת את כל הארכיטקטורות יחד, אז עדיף לבחור גרסה ספציפית
 אלא אם צריך את האפשרות הכללית. רוב הנפח הוא TDLib, הספרייה הרשמית של Telegram
@@ -153,7 +153,7 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 
 כדי לקבל את הפרטים: התחבר ב-[my.telegram.org](https://my.telegram.org), פתח את
 *API development tools*, ומלא שם אפליקציה ושם קצר. כל שם סביר מתאים, והפלטפורמה
-והתיאור לא משנים. הדף יציג **api_id** ו-**api_hash**, ואלה הפרטים ש-TeleDrive
+והתיאור לא משנים. הדף יציג **api_id** ו-**api_hash**, ואלה הפרטים ש-ShobatDrive
 מבקש בהפעלה הראשונה.
 
 את ה-API ID ואת ה-hash מזינים בזמן ההפעלה, והם נשמרים מוצפנים במכשיר. הם אף פעם
@@ -164,8 +164,8 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 ## תחילת עבודה
 
 ```bash
-git clone https://github.com/Mahmud0808/TeleDrive.git
-cd TeleDrive
+git clone https://github.com/azizaeffendi/ShobatDrive.git
+cd ShobatDrive
 ./gradlew :android:installDebug  # Android
 ./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
@@ -201,13 +201,13 @@ cd TeleDrive
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` יוצר את `desktop/build/deb/teledrive_<version>_amd64.deb`. הוא
+`packageDebUser` יוצר את `desktop/build/deb/shobatdrive_<version>_amd64.deb`. הוא
 כולל סביבת JVM דרך jlink ומצהיר על התלויות שלו ב-Debian, כך שמשתמשי הקצה צריכים
-רק `sudo apt install ./teledrive_<version>_amd64.deb`. ב-Linux הספרייה libVLC לא
+רק `sudo apt install ./shobatdrive_<version>_amd64.deb`. ב-Linux הספרייה libVLC לא
 נכללת בחבילה, אלא מותקנת כתלות של החבילה.
 
 `packageAppImage` יוצר את
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` מאותה תיקיית אפליקציה,
+`desktop/build/appimage/ShobatDrive-<version>-x86_64.AppImage` מאותה תיקיית אפליקציה,
 וכולל את libVLC שמותקן במחשב הבנייה יחד עם הספריות שהתוספים שלו צריכים. הוא מריץ את
 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
 שדורש את `patchelf`, את `desktop-file-utils`, את החבילות `libvlc5`, `libvlccore9`,
@@ -222,17 +222,17 @@ cd TeleDrive
 ## הוספת קבצים קיימים
 
 כבר יש לך קבצים בערוץ, בקבוצה או ב-Saved Messages? העבר אותם לכונן
-ש-TeleDrive יצר, והם יופיעו באפליקציה אחרי הסנכרון הבא. ההעברה מתבצעת בשרתים
+ש-ShobatDrive יצר, והם יופיעו באפליקציה אחרי הסנכרון הבא. ההעברה מתבצעת בשרתים
 של Telegram, כך ששום דבר לא יורד או עולה מחדש, וקבצים בכל גודל עוברים תוך שניות.
 
-בחר את ההודעות באפליקציית Telegram, העבר אותן לערוץ TeleDrive שלך, ואז משוך
-לרענון ב-TeleDrive.
+בחר את ההודעות באפליקציית Telegram, העבר אותן לערוץ ShobatDrive שלך, ואז משוך
+לרענון ב-ShobatDrive.
 
 מה קורה עם קבצים שהועברו:
 
 - רק הודעות שנשלחו **כמסמכים** נקלטות. תמונה או סרטון שנשלחו בדרך הרגילה נדחסו
   על ידי Telegram להודעת מדיה, ועליהם מדלגים. העבר במקום זאת את הקובץ המקורי.
-- **הכיתובים מוחלפים.** TeleDrive שומר בכיתוב את השם, התיקייה והסימונים של כל
+- **הכיתובים מוחלפים.** ShobatDrive שומר בכיתוב את השם, התיקייה והסימונים של כל
   קובץ, ולכן שינוי השם, ההעברה או המחיקה לאשפה הראשונים מחליפים כל טקסט שהיה
   בהודעה.
 - **לא נשמר סכום ביקורת**, כי הקובץ אף פעם לא נקרא במכשיר. זיהוי הכפילויות לא
@@ -283,7 +283,7 @@ TDLib ו-tdlight.
 ## כדאי לדעת
 
 - קובץ שעובר את המגבלה של Telegram לקובץ נשמר בכמה הודעות, ולכן פתיחה שלו
-  באפליקציית Telegram מציגה את החלקים ולא את הקובץ השלם. רק TeleDrive מחבר אותו
+  באפליקציית Telegram מציגה את החלקים ולא את הקובץ השלם. רק ShobatDrive מחבר אותו
   בחזרה.
 - הזרמה מאמתת את הקטעים שהיא מנגנת, לא את כל הקובץ. הורדה מאמתת הכול, אז כדאי
   להשתמש בה כשהשלמות חשובה יותר מהתחלה מהירה.
@@ -316,7 +316,7 @@ TDLib מופץ ברישיון BSL-1.0. העטיפה המוכנה ל-Android (`td
 ---
 
 <div align="center">
-<sub>TeleDrive הוא פרויקט עצמאי, שאינו קשור ל-Telegram ואינו מאושר על ידה.</sub>
+<sub>ShobatDrive הוא פרויקט עצמאי, שאינו קשור ל-Telegram ואינו מאושר על ידה.</sub>
 </div>
 
 </div>
