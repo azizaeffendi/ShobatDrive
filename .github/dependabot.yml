@@ -8,6 +8,9 @@ updates:
     ignore:
       - dependency-name: "androidx.media3:media3-decoder-ffmpeg"
       - dependency-name: "it.tdlight:*"
+      # 0.16 needs a beta of ArchiveKodec that breaks the ZIP preview. Raise both together.
+      - dependency-name: "io.github.yuroyami:kitepdf*"
+        versions: [">=0.16.0"]
     groups:
       gradle-minor:
         update-types: [minor, patch]
