@@ -17,8 +17,6 @@ Faça backup e navegue pelos seus arquivos usando um canal privado do Telegram c
 [![Release](https://img.shields.io/github/v/release/azizaeffendi/ShobatDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/azizaeffendi/ShobatDrive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/azizaeffendi/ShobatDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/azizaeffendi/ShobatDrive/releases)
 [![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
-<br><br>
-<a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
 
 ---

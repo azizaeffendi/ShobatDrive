@@ -8,10 +8,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Coffee
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -32,15 +30,11 @@ import com.azizaeffendi.shobatdrive.resources.about_auto_check_summary
 import com.azizaeffendi.shobatdrive.resources.about_check_updates
 import com.azizaeffendi.shobatdrive.resources.about_check_updates_summary
 import com.azizaeffendi.shobatdrive.resources.about_checking
-import com.azizaeffendi.shobatdrive.resources.about_donate
-import com.azizaeffendi.shobatdrive.resources.about_donate_summary
 import com.azizaeffendi.shobatdrive.resources.about_section_project
 import com.azizaeffendi.shobatdrive.resources.about_section_updates
 import com.azizaeffendi.shobatdrive.resources.about_source_code
 import com.azizaeffendi.shobatdrive.resources.about_source_code_summary
 import com.azizaeffendi.shobatdrive.resources.about_tagline
-import com.azizaeffendi.shobatdrive.resources.about_telegram
-import com.azizaeffendi.shobatdrive.resources.about_telegram_summary
 import com.azizaeffendi.shobatdrive.resources.about_update_ready
 import com.azizaeffendi.shobatdrive.resources.about_version
 import com.azizaeffendi.shobatdrive.resources.app_name
@@ -134,24 +128,6 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
                 icon = Icons.Filled.Code,
                 subtitle = stringResource(Res.string.about_source_code_summary),
                 onClick = { urlOpener.open(AppLinks.REPOSITORY) }
-            )
-        }
-
-        add {
-            SettingsClickRow(
-                title = stringResource(Res.string.about_telegram),
-                icon = Icons.AutoMirrored.Filled.Send,
-                subtitle = stringResource(Res.string.about_telegram_summary),
-                onClick = { urlOpener.open(AppLinks.TELEGRAM) }
-            )
-        }
-
-        add {
-            SettingsClickRow(
-                title = stringResource(Res.string.about_donate),
-                icon = Icons.Filled.Coffee,
-                subtitle = stringResource(Res.string.about_donate_summary),
-                onClick = { urlOpener.open(AppLinks.DONATE) }
             )
         }
     }
