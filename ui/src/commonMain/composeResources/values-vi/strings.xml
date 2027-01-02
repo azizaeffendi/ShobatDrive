@@ -272,8 +272,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Chọn nội dung cần sao lưu. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="onboarding_finish_setup">Hoàn tất thiết lập</string>
     <string name="onboarding_section_behavior">Hoạt động</string>
     <string name="onboarding_section_folders">Thư mục</string>
+    <string name="onboarding_syncing_drive">Đang đồng bộ ổ đĩa của bạn…</string>
     <string name="onboarding_toggle_auto_backup">Sao lưu tự động</string>
     <string name="onboarding_toggle_camera">Máy ảnh (DCIM)</string>
     <string name="onboarding_toggle_movies">Phim</string>

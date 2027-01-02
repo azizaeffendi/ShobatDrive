@@ -296,8 +296,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Neyin yedekleneceğini seçin. Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz.</string>
+    <string name="onboarding_finish_setup">Kurulumu tamamla</string>
     <string name="onboarding_section_behavior">Davranış</string>
     <string name="onboarding_section_folders">Klasörler</string>
+    <string name="onboarding_syncing_drive">Sürücünüz senkronize ediliyor…</string>
     <string name="onboarding_toggle_auto_backup">Otomatik yedekleme</string>
     <string name="onboarding_toggle_camera">Kamera (DCIM)</string>
     <string name="onboarding_toggle_movies">Filmler</string>

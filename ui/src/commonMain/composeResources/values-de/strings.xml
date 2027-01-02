@@ -296,8 +296,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Wählen Sie, was gesichert werden soll. Sie können das jederzeit in den Einstellungen ändern.</string>
+    <string name="onboarding_finish_setup">Einrichtung abschließen</string>
     <string name="onboarding_section_behavior">Verhalten</string>
     <string name="onboarding_section_folders">Ordner</string>
+    <string name="onboarding_syncing_drive">Ihr Laufwerk wird synchronisiert…</string>
     <string name="onboarding_toggle_auto_backup">Automatische Sicherung</string>
     <string name="onboarding_toggle_camera">Kamera (DCIM)</string>
     <string name="onboarding_toggle_movies">Filme</string>

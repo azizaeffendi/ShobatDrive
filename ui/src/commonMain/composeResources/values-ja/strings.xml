@@ -272,8 +272,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">バックアップする対象を選んでください。設定からいつでも変更できます。</string>
+    <string name="onboarding_finish_setup">設定を完了</string>
     <string name="onboarding_section_behavior">動作</string>
     <string name="onboarding_section_folders">フォルダ</string>
+    <string name="onboarding_syncing_drive">ドライブを同期中…</string>
     <string name="onboarding_toggle_auto_backup">自動バックアップ</string>
     <string name="onboarding_toggle_camera">カメラ (DCIM)</string>
     <string name="onboarding_toggle_movies">ムービー</string>

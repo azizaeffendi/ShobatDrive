@@ -272,8 +272,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">选择要备份的内容，你可以随时在设置中更改。</string>
+    <string name="onboarding_finish_setup">完成设置</string>
     <string name="onboarding_section_behavior">行为</string>
     <string name="onboarding_section_folders">文件夹</string>
+    <string name="onboarding_syncing_drive">正在同步你的云端硬盘…</string>
     <string name="onboarding_toggle_auto_backup">自动备份</string>
     <string name="onboarding_toggle_camera">相机（DCIM）</string>
     <string name="onboarding_toggle_movies">影视</string>

@@ -200,7 +200,7 @@
     <string name="onboarding_opening">Membuka</string>
     <string name="onboarding_sign">Masuk</string>
     <string name="onboarding_step">Langkah onboarding</string>
-    <string name="onboarding_step_counter">Pangkah %1$d dari %2$d</string>
+    <string name="onboarding_step_counter">Langkah %1$d dari %2$d</string>
     <string name="onboarding_verify">Verifikasi</string>
 
     <!-- Onboarding: API credentials -->
@@ -288,8 +288,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Pilih apa yang ingin dicadangkan. Anda dapat mengubahnya kapan saja di Pengaturan.</string>
+    <string name="onboarding_finish_setup">Selesaikan penyiapan</string>
     <string name="onboarding_section_behavior">Perilaku</string>
     <string name="onboarding_section_folders">Folder</string>
+    <string name="onboarding_syncing_drive">Menyinkronkan drive Anda…</string>
     <string name="onboarding_toggle_auto_backup">Pencadangan otomatis</string>
     <string name="onboarding_toggle_camera">Kamera (DCIM)</string>
     <string name="onboarding_toggle_movies">Film</string>

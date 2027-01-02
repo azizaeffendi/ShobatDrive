@@ -296,8 +296,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Escolha o que salvar em backup. Você pode alterar isso a qualquer momento nas Configurações.</string>
+    <string name="onboarding_finish_setup">Concluir configuração</string>
     <string name="onboarding_section_behavior">Comportamento</string>
     <string name="onboarding_section_folders">Pastas</string>
+    <string name="onboarding_syncing_drive">Sincronizando seu drive…</string>
     <string name="onboarding_toggle_auto_backup">Backup automático</string>
     <string name="onboarding_toggle_camera">Câmera (DCIM)</string>
     <string name="onboarding_toggle_movies">Filmes</string>

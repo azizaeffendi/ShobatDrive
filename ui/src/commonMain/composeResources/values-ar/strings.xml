@@ -392,8 +392,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">اختر ما تريد نسخه احتياطيًا. يمكنك تغيير ذلك في أي وقت من الإعدادات.</string>
+    <string name="onboarding_finish_setup">إنهاء الإعداد</string>
     <string name="onboarding_section_behavior">السلوك</string>
     <string name="onboarding_section_folders">المجلدات</string>
+    <string name="onboarding_syncing_drive">جارٍ مزامنة محرك الأقراص…</string>
     <string name="onboarding_toggle_auto_backup">النسخ الاحتياطي التلقائي</string>
     <string name="onboarding_toggle_camera">الكاميرا (DCIM)</string>
     <string name="onboarding_toggle_movies">الأفلام</string>

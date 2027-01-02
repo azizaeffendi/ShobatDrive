@@ -296,8 +296,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">בחר מה לגבות. אפשר לשנות את זה בכל זמן בהגדרות.</string>
+    <string name="onboarding_finish_setup">סיום ההגדרה</string>
     <string name="onboarding_section_behavior">התנהגות</string>
     <string name="onboarding_section_folders">תיקיות</string>
+    <string name="onboarding_syncing_drive">מסנכרן את הכונן שלך…</string>
     <string name="onboarding_toggle_auto_backup">גיבוי אוטומטי</string>
     <string name="onboarding_toggle_camera">מצלמה (DCIM)</string>
     <string name="onboarding_toggle_movies">סרטים</string>

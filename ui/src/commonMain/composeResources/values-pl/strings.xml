@@ -344,8 +344,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Wybierz, co ma trafiać do kopii zapasowej. Możesz to zmienić w Ustawieniach.</string>
+    <string name="onboarding_finish_setup">Zakończ konfigurację</string>
     <string name="onboarding_section_behavior">Działanie</string>
     <string name="onboarding_section_folders">Foldery</string>
+    <string name="onboarding_syncing_drive">Synchronizowanie dysku…</string>
     <string name="onboarding_toggle_auto_backup">Automatyczna kopia zapasowa</string>
     <string name="onboarding_toggle_camera">Aparat (DCIM)</string>
     <string name="onboarding_toggle_movies">Filmy</string>

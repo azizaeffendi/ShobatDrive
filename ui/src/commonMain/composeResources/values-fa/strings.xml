@@ -296,8 +296,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">انتخاب کنید از چه چیزی پشتیبان گرفته شود. هر زمان می‌توانید این را در تنظیمات تغییر دهید.</string>
+    <string name="onboarding_finish_setup">پایان راه‌اندازی</string>
     <string name="onboarding_section_behavior">رفتار</string>
     <string name="onboarding_section_folders">پوشه‌ها</string>
+    <string name="onboarding_syncing_drive">در حال همگام‌سازی درایو شما…</string>
     <string name="onboarding_toggle_auto_backup">پشتیبان‌گیری خودکار</string>
     <string name="onboarding_toggle_camera">دوربین (DCIM)</string>
     <string name="onboarding_toggle_movies">فیلم‌ها</string>

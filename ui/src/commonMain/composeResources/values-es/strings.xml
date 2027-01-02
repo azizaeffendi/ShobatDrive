@@ -296,8 +296,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Elige qué respaldar. Puedes cambiarlo cuando quieras en Ajustes.</string>
+    <string name="onboarding_finish_setup">Finalizar configuración</string>
     <string name="onboarding_section_behavior">Comportamiento</string>
     <string name="onboarding_section_folders">Carpetas</string>
+    <string name="onboarding_syncing_drive">Sincronizando tu unidad…</string>
     <string name="onboarding_toggle_auto_backup">Respaldo automático</string>
     <string name="onboarding_toggle_camera">Cámara (DCIM)</string>
     <string name="onboarding_toggle_movies">Películas</string>

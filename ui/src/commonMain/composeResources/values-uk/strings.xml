@@ -344,8 +344,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">Виберіть, що зберігати в резервній копії. Це можна будь-коли змінити в Налаштуваннях.</string>
+    <string name="onboarding_finish_setup">Завершити налаштування</string>
     <string name="onboarding_section_behavior">Поведінка</string>
     <string name="onboarding_section_folders">Папки</string>
+    <string name="onboarding_syncing_drive">Синхронізація вашого диска…</string>
     <string name="onboarding_toggle_auto_backup">Автоматичне резервне копіювання</string>
     <string name="onboarding_toggle_camera">Камера (DCIM)</string>
     <string name="onboarding_toggle_movies">Фільми</string>

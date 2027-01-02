@@ -10,8 +10,10 @@ import androidx.compose.ui.unit.dp
 import com.azizaeffendi.shobatdrive.resources.Res
 import com.azizaeffendi.shobatdrive.resources.backup
 import com.azizaeffendi.shobatdrive.resources.onboarding_choose_what_back_change
+import com.azizaeffendi.shobatdrive.resources.onboarding_finish_setup
 import com.azizaeffendi.shobatdrive.resources.onboarding_section_behavior
 import com.azizaeffendi.shobatdrive.resources.onboarding_section_folders
+import com.azizaeffendi.shobatdrive.resources.onboarding_syncing_drive
 import com.azizaeffendi.shobatdrive.resources.onboarding_toggle_auto_backup
 import com.azizaeffendi.shobatdrive.resources.onboarding_toggle_camera
 import com.azizaeffendi.shobatdrive.resources.onboarding_toggle_movies
@@ -70,7 +72,9 @@ internal fun BackupSetupStep(
 
         Spacer(Modifier.height(32.dp))
         BigButton(
-            label = if (finishing) "Syncing your drive…" else "Finish setup",
+            label = stringResource(
+                if (finishing) Res.string.onboarding_syncing_drive else Res.string.onboarding_finish_setup
+            ),
             onClick = onFinish,
             enabled = !finishing,
             loading = finishing

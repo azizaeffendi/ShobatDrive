@@ -296,8 +296,10 @@
 
     <!-- Onboarding: backup setup -->
     <string name="onboarding_choose_what_back_change">चुनें कि किसका बैकअप लेना है। आप इसे कभी भी सेटिंग्स में बदल सकते हैं।</string>
+    <string name="onboarding_finish_setup">सेटअप पूरा करें</string>
     <string name="onboarding_section_behavior">विकल्प</string>
     <string name="onboarding_section_folders">फ़ोल्डर</string>
+    <string name="onboarding_syncing_drive">आपकी ड्राइव सिंक हो रही है…</string>
     <string name="onboarding_toggle_auto_backup">ऑटोमैटिक बैकअप</string>
     <string name="onboarding_toggle_camera">कैमरा (DCIM)</string>
     <string name="onboarding_toggle_movies">मूवी</string>
