@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShobatDrive · A private cloud drive in your own Telegram</title>
 <meta name="description" content="Open source cloud drive that stores your files in a private channel on your own Telegram account. No file size limit, optional encryption, Android and desktop.">
-<meta name="theme-color" content="#0f172a">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#bfebff">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://azizaeffendi.github.io/ShobatDrive/">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
@@ -29,11 +29,12 @@
 <meta name="twitter:image:alt" content="ShobatDrive logo with the line: A cloud drive, kept in your own Telegram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" href="data/releases.json" as="fetch" type="application/json" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <script src="app.js" defer></script>
+<script src="play.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,21 +92,19 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" data-bar>
-  <div class="bar__inner wrap">
+  <div class="bar__inner">
     <a class="brand" href="#top" aria-label="ShobatDrive home">
-      <img class="brand__mark" src="assets/icon-64.png" width="32" height="32" alt="">
+      <img class="brand__mark" src="assets/icon-64.png" width="36" height="36" alt="" data-brand-mark>
       <span class="brand__name">ShobatDrive</span>
     </a>
     <nav class="bar__end" aria-label="Primary">
-      <a class="chip" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-release-link>
-        <span class="chip__dot" aria-hidden="true"></span>
-        <span data-bind="version">Latest</span>
-      </a>
+      <a class="bar__link bar__link--section" href="#route">How it works</a>
+      <a class="bar__link bar__link--section" href="#wall">Gallery</a>
       <a class="bar__link" href="https://github.com/azizaeffendi/ShobatDrive">
         <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
         <span class="bar__link-label">Source</span>
       </a>
-      <a class="btn btn--primary btn--small bar__cta" href="#download">Download</a>
+      <a class="key key--rose key--small bar__cta" href="#download">Download</a>
     </nav>
   </div>
 </header>
@@ -113,169 +112,256 @@
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero__grid wrap">
-      <h1 class="hero__title reveal" style="--i: 0" id="hero-title">A cloud drive, kept in your own Telegram.</h1>
-      <div class="hero__side reveal" style="--i: 1">
-        <p class="hero__lede">ShobatDrive backs up and organises your files in a private channel on your Telegram account. There is no ShobatDrive server, no account to create with us, and encryption is one switch away.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary btn--large" href="#download" data-hero-cta>
-            <svg class="icon" aria-hidden="true"><use href="#i-android"/></svg>
-            <span>Download for Android</span>
-          </a>
-          <a class="btn btn--quiet btn--large" href="#download">Other platforms</a>
+      <h1 class="hero__title" id="hero-title"><span class="hero__word hero__word--left">Your files,</span> <span class="hero__word hero__word--right">your channel.</span></h1>
+
+      <div class="hero__stage">
+        <p class="bubble" data-bubble aria-live="polite">Hi, I’m Sobat. I’m hungry.</p>
+        <div class="buddy" data-buddy>
+          <svg class="buddy__back" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+            <ellipse cx="200" cy="392" rx="138" ry="16" fill="#2A1B45" opacity=".14"/>
+            <rect x="78" y="88" width="244" height="64" rx="32" fill="#8E3F86"/>
+            <rect x="92" y="100" width="216" height="52" rx="26" fill="#3A1F52"/>
+          </svg>
+          <div class="buddy__drop" aria-hidden="true">
+            <span class="snack" data-snack>
+              <img src="assets/tiles/beach.svg" alt="" width="150" height="190" data-snack-art>
+            </span>
+          </div>
+          <svg class="buddy__front" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="b-body" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FF8DA6"/><stop offset=".5" stop-color="#D99BFA"/><stop offset="1" stop-color="#FFC877"/>
+              </linearGradient>
+              <linearGradient id="b-gloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF" stop-opacity=".62"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="112" y="356" width="58" height="40" rx="20" fill="#C77BE0"/>
+            <rect x="230" y="356" width="58" height="40" rx="20" fill="#F0AE62"/>
+            <path class="buddy__arm buddy__arm--left" d="M52 246 C18 248 12 288 28 306" fill="none" stroke="#F587A6" stroke-width="24" stroke-linecap="round"/>
+            <path class="buddy__arm buddy__arm--right" d="M348 246 C382 244 390 206 376 186" fill="none" stroke="#F7BE82" stroke-width="24" stroke-linecap="round"/>
+            <path d="M46 168 C46 146 62 132 84 132 H316 C338 132 354 146 354 168 V288 C354 344 318 378 262 378 H138 C82 378 46 344 46 288Z" fill="url(#b-body)"/>
+            <path d="M66 172 C66 158 76 150 90 150 H310 C324 150 334 158 334 172 V196 C250 218 150 218 66 196Z" fill="url(#b-gloss)"/>
+            <g class="buddy__eyes">
+              <ellipse cx="146" cy="226" rx="27" ry="31" fill="#FFF"/><ellipse cx="254" cy="226" rx="27" ry="31" fill="#FFF"/>
+              <g class="buddy__pupils" data-pupils>
+                <circle cx="146" cy="228" r="15" fill="#2A1B45"/><circle cx="254" cy="228" r="15" fill="#2A1B45"/>
+                <circle cx="151" cy="222" r="5" fill="#FFF"/><circle cx="259" cy="222" r="5" fill="#FFF"/>
+              </g>
+            </g>
+            <ellipse cx="102" cy="268" rx="17" ry="11" fill="#FF6F92" opacity=".5"/><ellipse cx="298" cy="268" rx="17" ry="11" fill="#FF8A6B" opacity=".5"/>
+            <path class="buddy__mouth" d="M172 264 Q200 294 228 264 Q200 278 172 264Z" fill="#2A1B45" stroke="#2A1B45" stroke-width="7" stroke-linejoin="round"/>
+          </svg>
+          <img class="buddy__badge" src="assets/icon-192.png" width="64" height="64" alt="" data-buddy-badge>
         </div>
-        <p class="hero__meta">
-          <span data-hero-meta>Free and open source</span>
-          <span class="hero__meta-sep" aria-hidden="true">·</span>
-          <span>Apache 2.0</span>
-        </p>
+        <div class="hero__feed">
+          <p class="hero__nudge" aria-hidden="true">Press me
+            <svg viewBox="0 0 70 50" width="56" height="40"><path d="M4 8 C26 2 50 12 54 38 M42 28 L55 41 L65 25" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </p>
+          <button class="key key--ink key--large" type="button" data-feed>Feed it a file</button>
+        </div>
+      </div>
+
+      <div class="hero__side">
+        <p class="hero__lede">ShobatDrive turns a private channel on your own Telegram account into a cloud drive. No ShobatDrive server, no new account, and encryption is one switch away.</p>
+      </div>
+      <div class="hero__actions">
+        <a class="key key--rose key--large" href="#download" data-hero-cta>
+          <svg class="icon" aria-hidden="true"><use href="#i-android"/></svg>
+          <span>Download for Android</span>
+        </a>
+        <a class="textlink" href="#download">Windows, macOS and Linux</a>
+        <p class="hero__meta"><span data-hero-meta>Free and open source</span></p>
       </div>
     </div>
+  </section>
 
-    <figure class="route wrap reveal" style="--i: 2" aria-labelledby="route-caption">
-      <figcaption><h2 class="route__caption" id="route-caption">The route a file takes</h2></figcaption>
-      <div class="route__track" aria-hidden="true">
-        <span class="route__flight"><svg class="icon"><use href="#i-plane"/></svg></span>
+  <section class="route" id="route" aria-labelledby="route-title" data-route data-step="0">
+    <div class="route__stage">
+      <div class="route__bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <h2 class="route__caption" id="route-title">The route a file takes</h2>
+
+      <div class="cargo" aria-hidden="true">
+        <div class="cargo__channel"><svg class="icon"><use href="#i-plane"/></svg><span>Your private channel</span></div>
+        <div class="cargo__device cargo__device--laptop"></div>
+        <div class="cargo__device cargo__device--phone"></div>
+        <div class="cargo__file">
+          <span class="cargo__part"></span><span class="cargo__part"></span><span class="cargo__part"></span>
+          <span class="cargo__seal"><svg class="icon"><use href="#i-lock"/></svg></span>
+        </div>
+        <span class="cargo__name">IMG_4127.MOV</span>
       </div>
+
       <ol class="route__list">
-        <li class="route__node" style="--i: 3">
-          <span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+        <li class="route__node">
           <h3 class="route__title">On your device</h3>
           <p class="route__text">Photos, chosen folders, or anything you send from the share sheet.</p>
-          <span class="route__tag">IMG_4127.MOV</span>
         </li>
-        <li class="route__node" style="--i: 4">
-          <span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+        <li class="route__node">
           <h3 class="route__title">Sealed, if you like</h3>
           <p class="route__text">AES-256-GCM over the bytes, the name, the caption and the folder tree.</p>
-          <span class="route__tag">optional</span>
         </li>
-        <li class="route__node" style="--i: 5">
-          <span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-parts"/></svg></span>
+        <li class="route__node">
           <h3 class="route__title">Split past the cap</h3>
           <p class="route__text">Anything larger than one Telegram message allows goes up as parts.</p>
-          <span class="route__tag">no size limit</span>
         </li>
-        <li class="route__node" style="--i: 6">
-          <span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
-          <h3 class="route__title">Your private channel</h3>
-          <p class="route__text">It lives on your account. Captions carry the manifest that rebuilds the drive.</p>
-          <span class="route__tag">you own it</span>
+        <li class="route__node">
+          <h3 class="route__title">Kept in Telegram</h3>
+          <p class="route__text">The channel lives on your account. Captions carry the manifest that rebuilds the drive.</p>
         </li>
-        <li class="route__node" style="--i: 7">
-          <span class="route__icon"><svg class="icon" aria-hidden="true"><use href="#i-devices"/></svg></span>
-          <h3 class="route__title">Back on any device</h3>
+        <li class="route__node">
+          <h3 class="route__title">Back anywhere</h3>
           <p class="route__text">Android, Windows, Linux and macOS all browse the same drive.</p>
-          <span class="route__tag">one drive</span>
         </li>
       </ol>
-    </figure>
-  </section>
-
-  <section class="screens" id="app" aria-labelledby="screens-title">
-    <div class="wrap screens__head">
-      <h2 class="section-title" id="screens-title">Four tabs, one drive.</h2>
-      <p class="section-lede">Home, Files, Gallery and Settings. The phone and desktop apps share one interface, so nothing moves when you switch.</p>
     </div>
-    <ul class="screens__strip wrap" tabindex="0" aria-label="App screenshots">
-      <li class="screens__item">
-        <figure>
-          <img src="assets/screens/1-480.webp" srcset="assets/screens/1-480.webp 480w, assets/screens/1-900.webp 900w" sizes="(min-width: 64rem) 22vw, 68vw" width="900" height="1600" loading="lazy" decoding="async" alt="Home tab showing backup status, recent files and storage split by type">
-          <figcaption>Home</figcaption>
-        </figure>
-      </li>
-      <li class="screens__item">
-        <figure>
-          <img src="assets/screens/2-480.webp" srcset="assets/screens/2-480.webp 480w, assets/screens/2-900.webp 900w" sizes="(min-width: 64rem) 22vw, 68vw" width="900" height="1600" loading="lazy" decoding="async" alt="Files tab with folders above a grid of image files">
-          <figcaption>Files</figcaption>
-        </figure>
-      </li>
-      <li class="screens__item">
-        <figure>
-          <img src="assets/screens/3-480.webp" srcset="assets/screens/3-480.webp 480w, assets/screens/3-900.webp 900w" sizes="(min-width: 64rem) 22vw, 68vw" width="900" height="1600" loading="lazy" decoding="async" alt="Gallery tab with a grid of photos grouped by day">
-          <figcaption>Gallery</figcaption>
-        </figure>
-      </li>
-      <li class="screens__item">
-        <figure>
-          <img src="assets/screens/4-480.webp" srcset="assets/screens/4-480.webp 480w, assets/screens/4-900.webp 900w" sizes="(min-width: 64rem) 22vw, 68vw" width="900" height="1600" loading="lazy" decoding="async" alt="Settings tab listing account, backup, storage, security, appearance and playback options">
-          <figcaption>Settings</figcaption>
-        </figure>
-      </li>
-    </ul>
   </section>
 
-  <section class="features" id="features" aria-labelledby="features-title">
-    <div class="wrap features__grid">
-      <div class="features__intro">
-        <h2 class="section-title" id="features-title">Everything a drive should do.</h2>
-        <p class="section-lede">Backup, browsing, playback and sharing, running on storage you already have.</p>
-        <div class="features__lead">
-          <p class="features__lead-title">No file size limit</p>
-          <p>A 20 GB video is one file in the app, whatever Telegram caps a single message at. ShobatDrive stores the parts and puts them back together.</p>
+  <section class="wall" id="wall" aria-labelledby="wall-title" data-wall data-view="masonry" data-effect="tilt">
+    <div class="wrap wall__head">
+      <div>
+        <h2 class="section-title" id="wall-title">Everything you keep, on one wall.</h2>
+        <p class="section-lede">Photos, films, songs, papers and zips sit side by side. Change the view, or grab the ring and spin it.</p>
+      </div>
+      <div class="wall__controls" data-wall-controls hidden>
+        <div class="segment" role="group" aria-label="Gallery view">
+          <button type="button" aria-pressed="true" data-view-set="masonry">Masonry</button>
+          <button type="button" aria-pressed="false" data-view-set="ring">3D ring</button>
+        </div>
+        <div class="effects" role="group" aria-label="Masonry effect" data-effects>
+          <button type="button" aria-pressed="false" data-effect-set="flat">Flat</button>
+          <button type="button" aria-pressed="true" data-effect-set="tilt">Tilt</button>
+          <button type="button" aria-pressed="false" data-effect-set="fan">Fan</button>
+          <button type="button" aria-pressed="false" data-effect-set="deep">Deep</button>
+          <button type="button" aria-pressed="false" data-effect-set="slant">Slant</button>
+        </div>
+        <button class="wall__pause" type="button" aria-pressed="false" data-wall-pause>Pause</button>
+      </div>
+    </div>
+    <div class="wall__window" data-wall-window aria-hidden="true">
+      <div class="wall__plane" data-wall-plane></div>
+      <div class="ring" data-ring></div>
+    </div>
+  </section>
+
+  <section class="picker" id="types" aria-labelledby="picker-title">
+    <div class="wrap">
+      <h2 class="section-title" id="picker-title">What are you putting in?</h2>
+      <div class="picker__keys" role="tablist" aria-label="File types" data-picker>
+        <button class="key key--sky" role="tab" id="t-photos" aria-controls="p-photos" aria-selected="true">Photos</button>
+        <button class="key key--orchid" role="tab" id="t-videos" aria-controls="p-videos" aria-selected="false" tabindex="-1">Videos</button>
+        <button class="key key--blush" role="tab" id="t-music" aria-controls="p-music" aria-selected="false" tabindex="-1">Music</button>
+        <button class="key key--mint" role="tab" id="t-docs" aria-controls="p-docs" aria-selected="false" tabindex="-1">Documents</button>
+        <button class="key key--apricot" role="tab" id="t-zips" aria-controls="p-zips" aria-selected="false" tabindex="-1">Zips</button>
+        <button class="key key--white" role="tab" id="t-huge" aria-controls="p-huge" aria-selected="false" tabindex="-1">Huge things</button>
+      </div>
+      <div class="picker__panels">
+        <div class="panel panel--sky" role="tabpanel" id="p-photos" aria-labelledby="t-photos" tabindex="0">
+          <div class="panel__copy"><h3>They back themselves up.</h3><p>On Android, photos and chosen folders upload on their own, with schedules, Wi-Fi and charging rules, and exclusion patterns.</p></div>
+          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/cat.svg" alt="" width="300" height="300"><img src="assets/tiles/beach.svg" alt="" width="300" height="380"><img src="assets/tiles/flower.svg" alt="" width="300" height="380"></div>
+        </div>
+        <div class="panel panel--orchid" role="tabpanel" id="p-videos" aria-labelledby="t-videos" tabindex="0">
+          <div class="panel__copy"><h3>Play now, download never.</h3><p>Video streams straight from Telegram and you can seek freely, encrypted files included.</p></div>
+          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/film.svg" alt="" width="300" height="220"><img src="assets/tiles/video.svg" alt="" width="300" height="300"></div>
+        </div>
+        <div class="panel panel--rose" role="tabpanel" id="p-music" aria-labelledby="t-music" tabindex="0">
+          <div class="panel__copy"><h3>Your songs, on tap.</h3><p>Audio plays as it arrives. Nothing has to finish downloading before the chorus.</p></div>
+          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/record.svg" alt="" width="300" height="300"><img src="assets/tiles/song.svg" alt="" width="300" height="300"></div>
+        </div>
+        <div class="panel panel--mint" role="tabpanel" id="p-docs" aria-labelledby="t-docs" tabindex="0">
+          <div class="panel__copy"><h3>Open them where they are.</h3><p>PDFs, text and images open inside the app, without a trip through your downloads folder.</p></div>
+          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/sheet.svg" alt="" width="300" height="300"><img src="assets/tiles/pdf.svg" alt="" width="300" height="380"></div>
+        </div>
+        <div class="panel panel--apricot" role="tabpanel" id="p-zips" aria-labelledby="t-zips" tabindex="0">
+          <div class="panel__copy"><h3>Peek inside first.</h3><p>See what a ZIP file holds before you download it.</p></div>
+          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/folder.svg" alt="" width="300" height="220"><img src="assets/tiles/zip.svg" alt="" width="300" height="300"></div>
+        </div>
+        <div class="panel panel--white" role="tabpanel" id="p-huge" aria-labelledby="t-huge" tabindex="0">
+          <div class="panel__copy"><h3>There is no size limit.</h3><p>A 20 GB video is one file in the app, whatever Telegram caps a single message at. ShobatDrive stores the parts and puts them back together.</p></div>
+          <p class="panel__huge" aria-hidden="true">20 GB</p>
         </div>
       </div>
-      <dl class="features__list">
-        <div class="feature">
-          <dt>Automatic backup</dt>
-          <dd>Photos and chosen folders upload on their own on Android, with schedules, Wi-Fi and charging rules, and exclusion patterns. Each folder can keep every version of a changed file or replace it.</dd>
+    </div>
+  </section>
+
+  <section class="tabs4" id="app" aria-labelledby="screens-title">
+    <div class="wrap tabs4__grid">
+      <div class="tabs4__copy">
+        <h2 class="section-title" id="screens-title">Four tabs, one drive.</h2>
+        <p class="section-lede">The phone and desktop apps share one interface, so nothing moves when you switch.</p>
+        <div class="tabs4__nav" role="tablist" aria-label="App screens" data-phone-tabs>
+          <button role="tab" id="s-home" aria-controls="phone-1" aria-selected="true">Home</button>
+          <button role="tab" id="s-files" aria-controls="phone-2" aria-selected="false" tabindex="-1">Files</button>
+          <button role="tab" id="s-gallery" aria-controls="phone-3" aria-selected="false" tabindex="-1">Gallery</button>
+          <button role="tab" id="s-settings" aria-controls="phone-4" aria-selected="false" tabindex="-1">Settings</button>
         </div>
-        <div class="feature">
-          <dt>Streaming</dt>
-          <dd>Video and audio play straight from Telegram with seeking, encrypted files included.</dd>
-        </div>
-        <div class="feature">
-          <dt>Inline previews</dt>
-          <dd>Images, PDFs, text and the contents of ZIP files open without a download.</dd>
-        </div>
-        <div class="feature">
-          <dt>Real file management</dt>
-          <dd>Folders, favorites, hidden and archived items, trash and bulk actions.</dd>
-        </div>
-        <div class="feature">
-          <dt>Several drives</dt>
-          <dd>Separate channels for personal, work or photos, all on one account, each backing up its own folders.</dd>
-        </div>
-        <div class="feature">
-          <dt>Share sheet</dt>
-          <dd>Send files in from any Android app. Identical bytes are never uploaded twice.</dd>
-        </div>
-        <div class="feature">
-          <dt>Transfers that survive</dt>
-          <dd>A parallel queue with pause and resume that carries on after a reboot.</dd>
-        </div>
-        <div class="feature">
-          <dt>Bring files you already have</dt>
-          <dd>Forward documents from any chat into your drive channel. Telegram copies them server side, so nothing downloads again.</dd>
-        </div>
+      </div>
+      <div class="phone">
+        <div class="phone__screen" role="tabpanel" id="phone-1" aria-labelledby="s-home" tabindex="0"><img src="assets/screens/1-480.webp" srcset="assets/screens/1-480.webp 480w, assets/screens/1-900.webp 900w" sizes="340px" width="900" height="1600" loading="lazy" decoding="async" alt="Home tab showing backup status, recent files and storage split by type"></div>
+        <div class="phone__screen" role="tabpanel" id="phone-2" aria-labelledby="s-files" tabindex="0"><img src="assets/screens/2-480.webp" srcset="assets/screens/2-480.webp 480w, assets/screens/2-900.webp 900w" sizes="340px" width="900" height="1600" loading="lazy" decoding="async" alt="Files tab with folders above a grid of image files"></div>
+        <div class="phone__screen" role="tabpanel" id="phone-3" aria-labelledby="s-gallery" tabindex="0"><img src="assets/screens/3-480.webp" srcset="assets/screens/3-480.webp 480w, assets/screens/3-900.webp 900w" sizes="340px" width="900" height="1600" loading="lazy" decoding="async" alt="Gallery tab with a grid of photos grouped by day"></div>
+        <div class="phone__screen" role="tabpanel" id="phone-4" aria-labelledby="s-settings" tabindex="0"><img src="assets/screens/4-480.webp" srcset="assets/screens/4-480.webp 480w, assets/screens/4-900.webp 900w" sizes="340px" width="900" height="1600" loading="lazy" decoding="async" alt="Settings tab listing account, backup, storage, security, appearance and playback options"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="extras" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 class="section-title" id="features-title">And it tidies up after itself.</h2>
+      <dl class="extras__grid">
+        <div class="extra extra--rose"><dt>Several drives</dt><dd>Separate channels for personal, work or photos, all on one account, each backing up its own folders.</dd></div>
+        <div class="extra extra--sky"><dt>Transfers that survive</dt><dd>A parallel queue with pause and resume that carries on after a reboot.</dd></div>
+        <div class="extra extra--apricot"><dt>Real file management</dt><dd>Folders, favorites, hidden and archived items, trash and bulk actions.</dd></div>
+        <div class="extra extra--mint"><dt>Share sheet</dt><dd>Send files in from any Android app. Identical bytes are never uploaded twice.</dd></div>
+        <div class="extra extra--orchid"><dt>Bring files you already have</dt><dd>Forward documents from any chat into your drive channel. Telegram copies them server side, so nothing downloads again.</dd></div>
       </dl>
     </div>
   </section>
 
-  <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+  <section class="privacy" id="privacy" aria-labelledby="privacy-title" data-sealed="true" data-privacy>
     <div class="wrap privacy__grid">
       <div class="privacy__statement">
         <h2 class="section-title" id="privacy-title">What a stranger would see.</h2>
-        <p class="privacy__big">With encryption on, someone reading your channel without your key learns the file count, the sizes and the timestamps. <span class="privacy__em">Nothing else.</span></p>
-        <p class="privacy__note">The recovery passphrase has no reset path. That is the point, so set a hint when you create it and keep the passphrase out of the hint.</p>
+        <p class="section-lede">With encryption on, someone reading your channel without your key learns the file count, the sizes and the timestamps. Nothing else.</p>
+        <button class="switch" type="button" role="switch" aria-checked="true" data-seal-toggle>
+          <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          <span>Encrypt uploads</span>
+        </button>
       </div>
+      <ul class="peek" aria-label="Example channel, as seen without your key">
+        <li><span class="peek__name" data-plain="family-beach.jpg" data-cipher="x7Kq2vTn9eRb">x7Kq2vTn9eRb</span><span class="peek__meta">4.1 MB, 09:12</span></li>
+        <li><span class="peek__name" data-plain="passport-scan.pdf" data-cipher="Lw0sYd4PzHf8">Lw0sYd4PzHf8</span><span class="peek__meta">1.8 MB, 09:14</span></li>
+        <li><span class="peek__name" data-plain="wedding-full.mov" data-cipher="m3GcUa6JtXo1">m3GcUa6JtXo1</span><span class="peek__meta">20.3 GB, 11:40</span></li>
+        <li><span class="peek__name" data-plain="demo-song-2.flac" data-cipher="Bv5hNi8WrEk7">Bv5hNi8WrEk7</span><span class="peek__meta">38 MB, 16:02</span></li>
+      </ul>
       <dl class="layers">
-        <div class="layer">
-          <dt>On device</dt>
-          <dd>The app and Telegram databases are sealed with a random key wrapped by the platform: Android Keystore, Windows DPAPI, or a local key file on Linux and macOS. Thumbnails and caches are encrypted by default.</dd>
-        </div>
-        <div class="layer">
-          <dt>In Telegram</dt>
-          <dd>Only sealed bytes, random file names, encrypted captions and an encrypted folder tree.</dd>
-        </div>
-        <div class="layer">
-          <dt>Key custody</dt>
-          <dd>Content keys are random, wrapped by the platform master key, and never leave the device unwrapped.</dd>
-        </div>
-        <div class="layer">
-          <dt>Recovery</dt>
-          <dd>The content key is backed up to your channel, sealed with your passphrase (PBKDF2, 310k iterations). Restore it on a new device and everything unlocks.</dd>
-        </div>
+        <div class="layer"><dt>On device</dt><dd>The app and Telegram databases are sealed with a random key wrapped by the platform: Android Keystore, Windows DPAPI, or a local key file on Linux and macOS. Thumbnails and caches are encrypted by default.</dd></div>
+        <div class="layer"><dt>Key custody</dt><dd>Content keys are random, wrapped by the platform master key, and never leave the device unwrapped.</dd></div>
+        <div class="layer"><dt>Recovery</dt><dd>The content key is backed up to your channel, sealed with your passphrase (PBKDF2, 310k iterations). Restore it on a new device and everything unlocks. The passphrase has no reset path, so set a hint when you create it and keep the passphrase out of the hint.</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="icons" id="icons" aria-labelledby="icons-title">
+    <div class="wrap icons__grid">
+      <div>
+        <h2 class="section-title" id="icons-title">Dress it up.</h2>
+        <p class="section-lede">Twelve app icons come in the box. Press one and Sobat wears it on this page too.</p>
+      </div>
+      <div class="icons__shelf" role="group" aria-label="App icons" data-icons>
+        <button type="button" aria-pressed="true" aria-label="Classic" data-icon="classic"><img src="assets/icons/classic.webp" width="96" height="96" alt=""></button>
+        <button type="button" aria-pressed="false" aria-label="Light" data-icon="light"><img src="assets/icons/light.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Midnight" data-icon="midnight"><img src="assets/icons/midnight.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Aurora" data-icon="aurora"><img src="assets/icons/aurora.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Sunset" data-icon="sunset"><img src="assets/icons/sunset.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Neon" data-icon="neon"><img src="assets/icons/neon.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Gold" data-icon="gold"><img src="assets/icons/gold.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Glass" data-icon="glass"><img src="assets/icons/glass.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Clay" data-icon="clay"><img src="assets/icons/clay.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Paper" data-icon="paper"><img src="assets/icons/paper.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Pixel" data-icon="pixel"><img src="assets/icons/pixel.webp" width="96" height="96" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" aria-label="Blueprint" data-icon="blueprint"><img src="assets/icons/blueprint.webp" width="96" height="96" alt="" loading="lazy"></button>
+      </div>
     </div>
   </section>
 
@@ -309,7 +395,7 @@
             </div>
           </header>
           <div class="featured__cta">
-            <a class="btn btn--primary btn--large" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link">
+            <a class="key key--rose key--large" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link">
               <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download APK</span>
             </a>
             <p class="featured__file"><span data-slot="file">arm64-v8a build</span> <span class="featured__size" data-slot="size"></span></p>
@@ -338,7 +424,7 @@
               <button class="build__more" type="button" aria-expanded="false" aria-controls="notes-windows">
                 <span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
               </button>
-              <a class="btn btn--primary btn--small" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link" aria-describedby="b-windows">
+              <a class="key key--rose key--small" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link" aria-describedby="b-windows">
                 <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span>
               </a>
             </div>
@@ -358,7 +444,7 @@
               <button class="build__more" type="button" aria-expanded="false" aria-controls="notes-macos">
                 <span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
               </button>
-              <a class="btn btn--primary btn--small" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link" aria-describedby="b-macos">
+              <a class="key key--rose key--small" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link" aria-describedby="b-macos">
                 <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span>
               </a>
             </div>
@@ -385,7 +471,7 @@
               <button class="build__more" type="button" aria-expanded="false" aria-controls="notes-linux">
                 <span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
               </button>
-              <a class="btn btn--primary btn--small" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link" aria-describedby="b-linux">
+              <a class="key key--rose key--small" href="https://github.com/azizaeffendi/ShobatDrive/releases/latest" data-slot="link" aria-describedby="b-linux">
                 <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span>
               </a>
             </div>
