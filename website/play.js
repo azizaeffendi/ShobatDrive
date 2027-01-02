@@ -8,19 +8,25 @@
       onChange(true);
       return;
     }
-    new IntersectionObserver(([entry]) => onChange(entry.isIntersecting), { rootMargin: "80px" }).observe(node);
+    new IntersectionObserver(([entry]) => onChange(entry.isIntersecting), { rootMargin: "600px 0px" }).observe(node);
   };
 
-  const SNACKS = [
-    { art: "beach", says: "Yum, holiday.jpg." },
-    { art: "pdf", says: "Mmm, thesis-final-v7.pdf." },
-    { art: "song", says: "Ooh, that one’s catchy." },
-    { art: "zip", says: "Crunchy. What’s in it?" },
-    { art: "video", says: "20 GB? I have room." },
-    { art: "cat", says: "Another cat photo. Keep them coming." },
-    { art: "sheet", says: "Budget.xlsx. Tastes like numbers." },
-    { art: "sealed", says: "Locked up. I won’t ask." },
+  const PHOTOS = [
+    "orange-puffer", "bubbles", "tulle", "pink-flower", "windy-hair", "folds", "red-suit", "concrete",
+    "white-blossom", "two-tone", "yellow-studio", "loops", "newspaper", "tulip", "pink-hood", "black-top",
   ];
+  const photo = (name) => `assets/photos/${name}.webp`;
+
+  const SNACKS = [
+    { art: photo("orange-puffer"), says: "Yum, holiday.jpg." },
+    { art: "assets/tiles/pdf.svg", says: "Mmm, thesis-final-v7.pdf." },
+    { art: photo("two-tone"), says: "20 GB of video? I have room." },
+    { art: photo("tulip"), says: "Ooh, flowers. For me?" },
+    { art: "assets/tiles/zip.svg", says: "Crunchy. What’s in it?" },
+    { art: photo("windy-hair"), says: "Nice hair. Saved." },
+    { art: "assets/tiles/sealed.svg", says: "Locked up. I won’t ask." },
+  ];
+  const SCREENS = ["1", "2", "3", "4"];
 
   const wireBuddy = () => {
     const buddy = $("[data-buddy]");
@@ -30,6 +36,8 @@
     const art = $("[data-snack-art]", buddy);
     const bubble = $("[data-bubble]");
     const pupils = $("[data-pupils]", buddy);
+    const phone = $("[data-hero-phone]", buddy);
+    const screen = $("[data-hero-screen]", buddy);
     let turn = 0;
     let eating = false;
 
@@ -47,10 +55,17 @@
       eating = true;
       const next = SNACKS[turn % SNACKS.length];
       turn += 1;
-      art.src = `assets/tiles/${next.art}.svg`;
-      await art.decode().catch(() => {});
+      const nextScreen = `assets/screens/${SCREENS[turn % SCREENS.length]}-480.webp`;
+      const preload = new Image();
+      preload.src = nextScreen;
+      art.src = next.art;
+      await Promise.all([art.decode(), preload.decode()].map((ready) => ready.catch(() => {})));
       buddy.classList.add("is-eating");
+      const up = getComputedStyle(phone).transform;
+      const down = "translate(-50%, 112%) rotate(0deg)";
       if (!reducedMotion.matches) {
+        phone.style.animation = "none";
+        await phone.animate([{ transform: up }, { transform: down }], { duration: 300, easing: "cubic-bezier(0.5, 0, 0.9, 0.5)", fill: "forwards" }).finished.catch(() => {});
         const lean = turn % 2 ? -14 : 12;
         await snack.animate(
           [
@@ -69,6 +84,12 @@
           ],
           { duration: 520, easing: "ease-out" },
         );
+      }
+      screen.src = nextScreen;
+      if (!reducedMotion.matches) {
+        phone.getAnimations().forEach((animation) => animation.cancel());
+        phone.animate([{ transform: down }, { transform: "translate(-50%, -7%) rotate(-3deg)", offset: 0.55 }, { transform: up }], { duration: 720, easing: "cubic-bezier(0.2, 0.9, 0.3, 1)" })
+          .finished.then(() => { phone.style.animation = ""; }, () => {});
       }
       say(next.says);
       setTimeout(() => buddy.classList.remove("is-eating"), 420);
@@ -89,25 +110,23 @@
     }, { passive: true });
   };
 
-  const wireRoute = () => {
-    const route = $("[data-route]");
-    if (!route) return;
-    const nodes = $$(".route__node", route);
-    const marks = $$(".route__bar span", route);
+  const wireStory = (story) => {
+    const nodes = $$("[data-story-node]", story);
+    const marks = $$(".story-bar span", story);
     const apply = () => {
-      route.classList.toggle("is-scrolling", !reducedMotion.matches);
+      story.classList.toggle("is-scrolling", !reducedMotion.matches);
       update();
     };
     let queued = false;
     const update = () => {
       queued = false;
       if (reducedMotion.matches) return;
-      const box = route.getBoundingClientRect();
+      const box = story.getBoundingClientRect();
       const travel = box.height - window.innerHeight;
       const progress = travel > 0 ? Math.max(0, Math.min(0.9999, -box.top / travel)) : 0;
       const exact = progress * nodes.length;
       const step = Math.floor(exact);
-      route.dataset.step = String(step);
+      story.dataset.step = String(step);
       nodes.forEach((node, index) => node.classList.toggle("is-on", index === step));
       marks.forEach((mark, index) => mark.style.setProperty("--fill", String(Math.max(0, Math.min(1, exact - index)))));
     };
@@ -122,10 +141,9 @@
     apply();
   };
 
-  const TILES = ["beach", "song", "mountain", "pdf", "cat", "film", "flower", "zip", "noodles", "video", "notes", "city", "record", "folder", "sheet", "sealed"];
   const tile = (name) => {
     const image = new Image();
-    image.src = `assets/tiles/${name}.svg`;
+    image.src = photo(name);
     image.alt = "";
     image.decoding = "async";
     image.draggable = false;
@@ -142,30 +160,37 @@
     const effects = $("[data-effects]", wall);
 
     const COLUMNS = 6;
-    for (let column = 0; column < COLUMNS; column += 1) {
-      const track = document.createElement("div");
-      track.className = "wall__column";
-      track.style.setProperty("--c", String(column - (COLUMNS - 1) / 2));
-      track.style.setProperty("--speed", `${38 + ((column * 7) % 5) * 5}s`);
-      const names = TILES.map((_, index) => TILES[(index * 5 + column * 3) % TILES.length]).slice(0, 6);
-      const loop = document.createElement("div");
-      loop.className = "wall__loop";
-      [...names, ...names].forEach((name) => loop.append(tile(name)));
-      track.append(loop);
-      plane.append(track);
-    }
-
-    const PER_ROW = 12;
-    for (let row = 0; row < 2; row += 1) {
-      for (let index = 0; index < PER_ROW; index += 1) {
-        const item = document.createElement("div");
-        item.className = "ring__tile";
-        item.style.setProperty("--a", `${(index + row * 0.5) * (360 / PER_ROW)}deg`);
-        item.style.setProperty("--row", String(row - 0.5));
-        item.append(tile(TILES[(index * 3 + row * 8) % TILES.length]));
-        ring.append(item);
+    const SHAPES = ["3 / 4", "1 / 1", "4 / 5", "2 / 3", "5 / 6"];
+    const fill = () => {
+      for (let column = 0; column < COLUMNS; column += 1) {
+        const track = document.createElement("div");
+        track.className = "wall__column";
+        track.style.setProperty("--c", String(column - (COLUMNS - 1) / 2));
+        track.style.setProperty("--speed", `${38 + ((column * 7) % 5) * 5}s`);
+        const names = PHOTOS.map((_, index) => PHOTOS[(index * 5 + column * 3) % PHOTOS.length]).slice(0, 6);
+        const loop = document.createElement("div");
+        loop.className = "wall__loop";
+        [...names, ...names].forEach((name, index) => {
+          const image = tile(name);
+          image.style.aspectRatio = SHAPES[((index % names.length) + column * 2) % SHAPES.length];
+          loop.append(image);
+        });
+        track.append(loop);
+        plane.append(track);
       }
-    }
+
+      const PER_ROW = 12;
+      for (let row = 0; row < 2; row += 1) {
+        for (let index = 0; index < PER_ROW; index += 1) {
+          const item = document.createElement("div");
+          item.className = "ring__tile";
+          item.style.setProperty("--a", `${(index + row * 0.5) * (360 / PER_ROW)}deg`);
+          item.style.setProperty("--row", String(row - 0.5));
+          item.append(tile(PHOTOS[(index * 3 + row * 8) % PHOTOS.length]));
+          ring.append(item);
+        }
+      }
+    };
 
     let angle = 0;
     let speed = -0.1;
@@ -236,7 +261,12 @@
     frame.addEventListener("pointerup", release);
     frame.addEventListener("pointercancel", release);
 
+    let filled = false;
     whileVisible(frame, (shown) => {
+      if (shown && !filled) {
+        filled = true;
+        fill();
+      }
       visible = shown;
       wall.classList.toggle("is-visible", shown);
       if (shown) wake();
@@ -320,7 +350,7 @@
 
   const start = () => {
     wireBuddy();
-    wireRoute();
+    $$("[data-story]").forEach(wireStory);
     wireWall();
     $$('[role="tablist"]').forEach(wireTabs);
     wirePrivacy();

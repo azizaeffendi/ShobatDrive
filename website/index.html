@@ -21,12 +21,12 @@
 <meta property="og:image" content="https://azizaeffendi.github.io/ShobatDrive/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ShobatDrive logo with the line: A cloud drive, kept in your own Telegram.">
+<meta property="og:image:alt" content="Sobat, a smiling box with the ShobatDrive logo, between the words Your files, your channel.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ShobatDrive · A private cloud drive in your own Telegram">
 <meta name="twitter:description" content="Back up and browse your files using a private Telegram channel as storage. No server, no size limit, optional encryption.">
 <meta name="twitter:image" content="https://azizaeffendi.github.io/ShobatDrive/assets/og.png">
-<meta name="twitter:image:alt" content="ShobatDrive logo with the line: A cloud drive, kept in your own Telegram.">
+<meta name="twitter:image:alt" content="Sobat, a smiling box with the ShobatDrive logo, between the words Your files, your channel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;600;700&display=swap">
@@ -51,6 +51,7 @@
   "installUrl": "https://github.com/azizaeffendi/ShobatDrive/releases/latest",
   "image": "https://azizaeffendi.github.io/ShobatDrive/assets/icon-192.png",
   "screenshot": [
+    "https://azizaeffendi.github.io/ShobatDrive/assets/screens/desktop-1400.webp",
     "https://azizaeffendi.github.io/ShobatDrive/assets/screens/1-900.webp",
     "https://azizaeffendi.github.io/ShobatDrive/assets/screens/2-900.webp",
     "https://azizaeffendi.github.io/ShobatDrive/assets/screens/3-900.webp",
@@ -98,6 +99,7 @@
       <span class="brand__name">ShobatDrive</span>
     </a>
     <nav class="bar__end" aria-label="Primary">
+      <a class="bar__link bar__link--section" href="#app">The app</a>
       <a class="bar__link bar__link--section" href="#route">How it works</a>
       <a class="bar__link bar__link--section" href="#wall">Gallery</a>
       <a class="bar__link" href="https://github.com/azizaeffendi/ShobatDrive">
@@ -123,9 +125,10 @@
             <rect x="92" y="100" width="216" height="52" rx="26" fill="#3A1F52"/>
           </svg>
           <div class="buddy__drop" aria-hidden="true">
-            <span class="snack" data-snack>
-              <img src="assets/tiles/beach.svg" alt="" width="150" height="190" data-snack-art>
-            </span>
+            <div class="handset handset--hero" data-hero-phone>
+              <img class="handset__screen" src="assets/screens/1-480.webp" alt="" width="480" height="1040" data-hero-screen>
+            </div>
+            <span class="snack" data-snack><img src="assets/photos/orange-puffer.webp" alt="" width="150" height="200" data-snack-art></span>
           </div>
           <svg class="buddy__front" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
             <defs>
@@ -176,42 +179,46 @@
     </div>
   </section>
 
-  <section class="route" id="route" aria-labelledby="route-title" data-route data-step="0">
-    <div class="route__stage">
-      <div class="route__bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-      <h2 class="route__caption" id="route-title">The route a file takes</h2>
-
-      <div class="cargo" aria-hidden="true">
-        <div class="cargo__channel"><svg class="icon"><use href="#i-plane"/></svg><span>Your private channel</span></div>
-        <div class="cargo__device cargo__device--laptop"></div>
-        <div class="cargo__device cargo__device--phone"></div>
-        <div class="cargo__file">
-          <span class="cargo__part"></span><span class="cargo__part"></span><span class="cargo__part"></span>
-          <span class="cargo__seal"><svg class="icon"><use href="#i-lock"/></svg></span>
-        </div>
-        <span class="cargo__name">IMG_4127.MOV</span>
-      </div>
-
-      <ol class="route__list">
-        <li class="route__node">
-          <h3 class="route__title">On your device</h3>
-          <p class="route__text">Photos, chosen folders, or anything you send from the share sheet.</p>
+  <section class="moments" id="app" aria-labelledby="app-title" data-story data-step="0">
+    <div class="moments__stage">
+      <div class="story-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <h2 class="moments__caption" id="app-title">Inside the app</h2>
+      <ol class="moments__list">
+        <li class="moment" id="s-home" data-story-node>
+          <h3 class="moment__title">See it all</h3>
+          <div class="moment__stage">
+            <div class="handset"><img class="handset__screen" src="assets/screens/1-480.webp" srcset="assets/screens/1-480.webp 480w, assets/screens/1-900.webp 900w" sizes="360px" alt="Home tab: Sobat next to the backup status, recent photos and storage split by type" width="900" height="1950" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="moment__text"><strong>Home</strong> Backup status, what you added last, and where the space went, on one screen.</p>
         </li>
-        <li class="route__node">
-          <h3 class="route__title">Sealed, if you like</h3>
-          <p class="route__text">AES-256-GCM over the bytes, the name, the caption and the folder tree.</p>
+        <li class="moment" id="s-files" data-story-node>
+          <h3 class="moment__title">Stay tidy</h3>
+          <div class="moment__stage">
+            <div class="handset"><img class="handset__screen" src="assets/screens/2-480.webp" srcset="assets/screens/2-480.webp 480w, assets/screens/2-900.webp 900w" sizes="360px" alt="Files tab: colourful folders above a grid of photos" width="900" height="1950" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="moment__text"><strong>Files</strong> Give every folder its own icon and colour, and keep the files right below.</p>
         </li>
-        <li class="route__node">
-          <h3 class="route__title">Split past the cap</h3>
-          <p class="route__text">Anything larger than one Telegram message allows goes up as parts.</p>
+        <li class="moment" id="s-gallery" data-story-node>
+          <h3 class="moment__title">Relive it</h3>
+          <div class="moment__stage">
+            <div class="handset"><img class="handset__screen" src="assets/screens/3-480.webp" srcset="assets/screens/3-480.webp 480w, assets/screens/3-900.webp 900w" sizes="360px" alt="Gallery tab: a grid of photos under the heading Today" width="900" height="1950" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="moment__text"><strong>Gallery</strong> Every photo and video you keep, grouped by day.</p>
         </li>
-        <li class="route__node">
-          <h3 class="route__title">Kept in Telegram</h3>
-          <p class="route__text">The channel lives on your account. Captions carry the manifest that rebuilds the drive.</p>
+        <li class="moment" id="s-settings" data-story-node>
+          <h3 class="moment__title">Make it yours</h3>
+          <div class="moment__stage">
+            <div class="handset"><img class="handset__screen" src="assets/screens/4-480.webp" srcset="assets/screens/4-480.webp 480w, assets/screens/4-900.webp 900w" sizes="360px" alt="Settings tab: colourful rows for account, backup, storage, security and appearance" width="900" height="1950" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="moment__text"><strong>Settings</strong> Themes, app icons, backup rules and locks, each behind its own colour.</p>
         </li>
-        <li class="route__node">
-          <h3 class="route__title">Back anywhere</h3>
-          <p class="route__text">Android, Windows, Linux and macOS all browse the same drive.</p>
+        <li class="moment moment--desktop" id="s-desktop" data-story-node>
+          <h3 class="moment__title">Go big</h3>
+          <div class="moment__stage">
+            <div class="window"><span class="window__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/screens/desktop-1400.webp" alt="ShobatDrive on a computer, with the same tabs in a rail on the left and the storage tiles beside it" width="1400" height="900" loading="lazy" decoding="async"></div>
+            <div class="handset handset--side" aria-hidden="true"><img class="handset__screen" src="assets/screens/1-480.webp" alt="" width="480" height="1040" loading="lazy" decoding="async"></div>
+          </div>
+          <p class="moment__text"><strong>Desktop</strong> The same drive on Windows, macOS and Linux. Nothing moves when you switch.</p>
         </li>
       </ol>
     </div>
@@ -221,7 +228,7 @@
     <div class="wrap wall__head">
       <div>
         <h2 class="section-title" id="wall-title">Everything you keep, on one wall.</h2>
-        <p class="section-lede">Photos, films, songs, papers and zips sit side by side. Change the view, or grab the ring and spin it.</p>
+        <p class="section-lede">Change the view, or grab the ring and spin it.</p>
       </div>
       <div class="wall__controls" data-wall-controls hidden>
         <div class="segment" role="group" aria-label="Gallery view">
@@ -244,6 +251,47 @@
     </div>
   </section>
 
+  <section class="route" id="route" aria-labelledby="route-title" data-story data-step="0">
+    <div class="route__stage">
+      <div class="story-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <h2 class="route__caption" id="route-title">The route a file takes</h2>
+
+      <div class="cargo" aria-hidden="true">
+        <div class="cargo__channel"><svg class="icon"><use href="#i-plane"/></svg><span>Your private channel</span></div>
+        <div class="cargo__device cargo__device--laptop"></div>
+        <div class="cargo__device cargo__device--phone"></div>
+        <div class="cargo__file">
+          <span class="cargo__part"></span><span class="cargo__part"></span><span class="cargo__part"></span>
+          <span class="cargo__seal"><svg class="icon"><use href="#i-lock"/></svg></span>
+        </div>
+        <span class="cargo__name">holiday.mov</span>
+      </div>
+
+      <ol class="route__list">
+        <li class="route__node" data-story-node>
+          <h3 class="route__title">On your device</h3>
+          <p class="route__text">Photos, chosen folders, or anything you send from the share sheet.</p>
+        </li>
+        <li class="route__node" data-story-node>
+          <h3 class="route__title">Sealed, if you like</h3>
+          <p class="route__text">AES-256-GCM over the bytes, the name, the caption and the folder tree.</p>
+        </li>
+        <li class="route__node" data-story-node>
+          <h3 class="route__title">Split past the cap</h3>
+          <p class="route__text">Anything larger than one Telegram message allows goes up as parts.</p>
+        </li>
+        <li class="route__node" data-story-node>
+          <h3 class="route__title">Kept in Telegram</h3>
+          <p class="route__text">The channel lives on your account. Captions carry the manifest that rebuilds the drive.</p>
+        </li>
+        <li class="route__node" data-story-node>
+          <h3 class="route__title">Back anywhere</h3>
+          <p class="route__text">Android, Windows, Linux and macOS all browse the same drive.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <section class="picker" id="types" aria-labelledby="picker-title">
     <div class="wrap">
       <h2 class="section-title" id="picker-title">What are you putting in?</h2>
@@ -258,15 +306,15 @@
       <div class="picker__panels">
         <div class="panel panel--sky" role="tabpanel" id="p-photos" aria-labelledby="t-photos" tabindex="0">
           <div class="panel__copy"><h3>They back themselves up.</h3><p>On Android, photos and chosen folders upload on their own, with schedules, Wi-Fi and charging rules, and exclusion patterns.</p></div>
-          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/cat.svg" alt="" width="300" height="300"><img src="assets/tiles/beach.svg" alt="" width="300" height="380"><img src="assets/tiles/flower.svg" alt="" width="300" height="380"></div>
+          <div class="panel__art" aria-hidden="true"><img src="assets/photos/windy-hair.webp" alt="" width="300" height="400" loading="lazy" decoding="async"><img src="assets/photos/orange-puffer.webp" alt="" width="300" height="400" loading="lazy" decoding="async"><img src="assets/photos/tulip.webp" alt="" width="300" height="400" loading="lazy" decoding="async"></div>
         </div>
         <div class="panel panel--orchid" role="tabpanel" id="p-videos" aria-labelledby="t-videos" tabindex="0">
           <div class="panel__copy"><h3>Play now, download never.</h3><p>Video streams straight from Telegram and you can seek freely, encrypted files included.</p></div>
-          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/film.svg" alt="" width="300" height="220"><img src="assets/tiles/video.svg" alt="" width="300" height="300"></div>
+          <div class="panel__art" aria-hidden="true"><span class="clip"><img src="assets/photos/two-tone.webp" alt="" width="300" height="400" loading="lazy" decoding="async"></span><span class="clip"><img src="assets/photos/yellow-studio.webp" alt="" width="300" height="400" loading="lazy" decoding="async"></span></div>
         </div>
         <div class="panel panel--rose" role="tabpanel" id="p-music" aria-labelledby="t-music" tabindex="0">
           <div class="panel__copy"><h3>Your songs, on tap.</h3><p>Audio plays as it arrives. Nothing has to finish downloading before the chorus.</p></div>
-          <div class="panel__art" aria-hidden="true"><img src="assets/tiles/record.svg" alt="" width="300" height="300"><img src="assets/tiles/song.svg" alt="" width="300" height="300"></div>
+          <div class="panel__art panel__art--square" aria-hidden="true"><img src="assets/photos/loops.webp" alt="" width="300" height="400" loading="lazy" decoding="async"><img src="assets/photos/bubbles.webp" alt="" width="300" height="400" loading="lazy" decoding="async"><img src="assets/photos/folds.webp" alt="" width="300" height="400" loading="lazy" decoding="async"></div>
         </div>
         <div class="panel panel--mint" role="tabpanel" id="p-docs" aria-labelledby="t-docs" tabindex="0">
           <div class="panel__copy"><h3>Open them where they are.</h3><p>PDFs, text and images open inside the app, without a trip through your downloads folder.</p></div>
@@ -280,27 +328,6 @@
           <div class="panel__copy"><h3>There is no size limit.</h3><p>A 20 GB video is one file in the app, whatever Telegram caps a single message at. ShobatDrive stores the parts and puts them back together.</p></div>
           <p class="panel__huge" aria-hidden="true">20 GB</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tabs4" id="app" aria-labelledby="screens-title">
-    <div class="wrap tabs4__grid">
-      <div class="tabs4__copy">
-        <h2 class="section-title" id="screens-title">Four tabs, one drive.</h2>
-        <p class="section-lede">The phone and desktop apps share one interface, so nothing moves when you switch.</p>
-        <div class="tabs4__nav" role="tablist" aria-label="App screens" data-phone-tabs>
-          <button role="tab" id="s-home" aria-controls="phone-1" aria-selected="true">Home</button>
-          <button role="tab" id="s-files" aria-controls="phone-2" aria-selected="false" tabindex="-1">Files</button>
-          <button role="tab" id="s-gallery" aria-controls="phone-3" aria-selected="false" tabindex="-1">Gallery</button>
-          <button role="tab" id="s-settings" aria-controls="phone-4" aria-selected="false" tabindex="-1">Settings</button>
-        </div>
-      </div>
-      <div class="phone">
-        <div class="phone__screen" role="tabpanel" id="phone-1" aria-labelledby="s-home" tabindex="0"><img src="assets/screens/1-480.webp" srcset="assets/screens/1-480.webp 480w, assets/screens/1-900.webp 900w" sizes="300px" width="900" height="1950" loading="lazy" decoding="async" alt="Home tab showing backup status, recent files and storage split by type"></div>
-        <div class="phone__screen" role="tabpanel" id="phone-2" aria-labelledby="s-files" tabindex="0"><img src="assets/screens/2-480.webp" srcset="assets/screens/2-480.webp 480w, assets/screens/2-900.webp 900w" sizes="300px" width="900" height="1950" loading="lazy" decoding="async" alt="Files tab with folders above a grid of image files"></div>
-        <div class="phone__screen" role="tabpanel" id="phone-3" aria-labelledby="s-gallery" tabindex="0"><img src="assets/screens/3-480.webp" srcset="assets/screens/3-480.webp 480w, assets/screens/3-900.webp 900w" sizes="300px" width="900" height="1950" loading="lazy" decoding="async" alt="Gallery tab with a grid of photos grouped by day"></div>
-        <div class="phone__screen" role="tabpanel" id="phone-4" aria-labelledby="s-settings" tabindex="0"><img src="assets/screens/4-480.webp" srcset="assets/screens/4-480.webp 480w, assets/screens/4-900.webp 900w" sizes="300px" width="900" height="1950" loading="lazy" decoding="async" alt="Settings tab listing account, backup, storage, security, appearance and playback options"></div>
       </div>
     </div>
   </section>
@@ -588,6 +615,7 @@
       <li><a href="https://github.com/azizaeffendi/ShobatDrive/issues">Report an issue</a></li>
       <li><a href="https://github.com/azizaeffendi/ShobatDrive/blob/master/LICENSE">Apache 2.0</a></li>
     </ul>
+    <p class="foot__fine">Photos by Brian Lawson, vivek, sammy swae, Vadim Bogulov, Becky Sherburn, Godspower Abdulahi, mojtaba mosayebzadeh, Igor Rand, Leonardo Iribe, HI! ESTUDIO, Danielle Suijkerbuijk, micheile henderson and Fiona Murray-deGraaff on <a href="https://unsplash.com/license">Unsplash</a>.</p>
     <p class="foot__fine">ShobatDrive is an independent project, not affiliated with or endorsed by Telegram.</p>
   </div>
 </footer>
