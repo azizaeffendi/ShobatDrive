@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 
 @Composable
-fun Accent.softTone(): SoftTone = seed.harmonizedWithPrimary().softTone()
+fun Accent.softTone(): SoftTone = seed.softTone()
 
 @Composable
 fun Color.softTone(): SoftTone {

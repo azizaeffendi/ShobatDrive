@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 
-/** Tiles of equal height per row; a short last row stretches to fill the width. */
+/** Tiles of equal height per row, shared out so that no row is left with a lone wide tile. */
 @Composable
 internal fun TileGrid(
     count: Int,
@@ -25,7 +25,7 @@ internal fun TileGrid(
         val columns = (maxWidth / minWidth).toInt().coerceIn(1, MAX_COLUMNS)
 
         Column(verticalArrangement = Arrangement.spacedBy(GAP)) {
-            (0 until count).chunked(columns).forEach { row ->
+            rowsOf(count, columns).forEach { row ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -43,6 +43,19 @@ internal fun TileGrid(
                 }
             }
         }
+    }
+}
+
+/** Five tiles in up to four columns become three and two, not four and one. */
+internal fun rowsOf(count: Int, columns: Int): List<IntRange> {
+    if (count <= 0) return emptyList()
+
+    val rows = (count + columns - 1) / columns
+    var next = 0
+
+    return List(rows) { row ->
+        val size = count / rows + if (row < count % rows) 1 else 0
+        (next until next + size).also { next += size }
     }
 }
 
