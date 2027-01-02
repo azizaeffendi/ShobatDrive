@@ -158,7 +158,7 @@
           <p class="hero__nudge" aria-hidden="true">Press me
             <svg viewBox="0 0 70 50" width="56" height="40"><path d="M4 8 C26 2 50 12 54 38 M42 28 L55 41 L65 25" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </p>
-          <button class="key key--ink key--large" type="button" data-feed>Feed it a file</button>
+          <button class="key key--ink key--large" type="button" data-feed>Feed Sobat a file</button>
         </div>
       </div>
 
@@ -401,7 +401,7 @@
             <p class="featured__file"><span data-slot="file">arm64-v8a build</span> <span class="featured__size" data-slot="size"></span></p>
           </div>
           <p class="featured__hint">The arm64 build fits almost every phone from the last several years. Automatic photo backup and the share sheet are Android only.</p>
-          <p class="featured__count" data-needs-data><span data-slot="count"></span> downloads on Android</p>
+          <p class="featured__count" data-needs-data>Downloads on Android: <span data-slot="count"></span></p>
         </div>
         <div class="featured__side">
           <h4 class="featured__side-title">Other Android builds</h4>
@@ -419,7 +419,7 @@
               <p class="build__req">Windows 10 or newer, 64-bit</p>
             </div>
             <p class="build__file"><span data-slot="file">Installer</span> <span class="build__size" data-slot="size"></span></p>
-            <p class="build__count" data-needs-data><span data-slot="count"></span> downloads</p>
+            <p class="build__count" data-needs-data>Downloads: <span data-slot="count"></span></p>
             <div class="build__actions">
               <button class="build__more" type="button" aria-expanded="false" aria-controls="notes-windows">
                 <span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -439,7 +439,7 @@
               <p class="build__req">Apple Silicon</p>
             </div>
             <p class="build__file"><span data-slot="file">Disk image</span> <span class="build__size" data-slot="size"></span></p>
-            <p class="build__count" data-needs-data><span data-slot="count"></span> downloads</p>
+            <p class="build__count" data-needs-data>Downloads: <span data-slot="count"></span></p>
             <div class="build__actions">
               <button class="build__more" type="button" aria-expanded="false" aria-controls="notes-macos">
                 <span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -451,7 +451,7 @@
             <div class="build__notes" id="notes-macos" hidden>
               <div class="build__notes-inner"><p>Open the disk image and drag ShobatDrive to Applications. The app is not signed with an Apple Developer ID, so clear the quarantine flag once and it opens normally from then on.</p>
                 <div class="cmd">
-                  <code>xattr -dr com.apple.quarantine /Applications/ShobatDrive.app</code>
+                  <code tabindex="0">xattr -dr com.apple.quarantine /Applications/ShobatDrive.app</code>
                   <button class="cmd__copy" type="button" data-copy aria-label="Copy quarantine command">
                     <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy</span>
                   </button>
@@ -466,7 +466,7 @@
               <p class="build__req">Any distro, x86_64</p>
             </div>
             <p class="build__file"><span data-slot="file">AppImage</span> <span class="build__size" data-slot="size"></span></p>
-            <p class="build__count" data-needs-data><span data-slot="count"></span> downloads</p>
+            <p class="build__count" data-needs-data>Downloads: <span data-slot="count"></span></p>
             <div class="build__actions">
               <button class="build__more" type="button" aria-expanded="false" aria-controls="notes-linux">
                 <span>Install notes</span><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
@@ -479,7 +479,7 @@
               <div class="build__notes-inner">
                 <div data-slot="appimage-note"><p>Most distros from 2022 or later. Nothing else to install.</p>
                   <div class="cmd">
-                    <code data-slot="command">chmod +x ShobatDrive-&lt;version&gt;-x86_64.AppImage &amp;&amp; ./ShobatDrive-&lt;version&gt;-x86_64.AppImage</code>
+                    <code tabindex="0" data-slot="command">chmod +x ShobatDrive-&lt;version&gt;-x86_64.AppImage &amp;&amp; ./ShobatDrive-&lt;version&gt;-x86_64.AppImage</code>
                     <button class="cmd__copy" type="button" data-copy aria-label="Copy run command">
                       <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy</span>
                     </button>
@@ -487,14 +487,14 @@
                 </div>
                 <p>Or the .deb on Ubuntu 24.04, Debian 13 or newer:</p>
                 <div class="cmd">
-                  <code data-slot="deb-command">sudo apt install ./shobatdrive_&lt;version&gt;_amd64.deb</code>
+                  <code tabindex="0" data-slot="deb-command">sudo apt install ./shobatdrive_&lt;version&gt;_amd64.deb</code>
                   <button class="cmd__copy" type="button" data-copy aria-label="Copy install command">
                     <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy</span>
                   </button>
                 </div>
                 <p>Or the .rpm on Fedora:</p>
                 <div class="cmd">
-                  <code data-slot="rpm-command">sudo dnf install ./shobatdrive-&lt;version&gt;.x86_64.rpm</code>
+                  <code tabindex="0" data-slot="rpm-command">sudo dnf install ./shobatdrive-&lt;version&gt;.x86_64.rpm</code>
                   <button class="cmd__copy" type="button" data-copy aria-label="Copy install command">
                     <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy</span>
                   </button>
