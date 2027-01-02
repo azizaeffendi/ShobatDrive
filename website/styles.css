@@ -331,7 +331,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes deal { from { opacity: 0; transform: translateY(5rem) rotate(0) scale(0.7); } }
 
 /* Phone */
-.tabs4 { background: var(--apricot); padding-top: var(--section); overflow: clip; }
+.tabs4 { background: var(--apricot); padding-block: var(--section); overflow: clip; }
 .tabs4__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
 .tabs4 .section-lede { color: var(--ink); }
 .tabs4__nav { display: inline-flex; gap: 0.25rem; margin-top: 2rem; padding: 0.45rem; border-radius: 2rem; background: var(--white); }
@@ -339,8 +339,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tabs4__nav button[aria-selected="true"] { padding-inline: 1.6rem; }
 #s-home[aria-selected="true"] { background: var(--rose); } #s-files[aria-selected="true"] { background: var(--sky); }
 #s-gallery[aria-selected="true"] { background: var(--mint); } #s-settings[aria-selected="true"] { background: var(--orchid); }
-.phone { justify-self: center; width: min(100%, 21rem); height: 36rem; padding: 0.7rem 0.7rem 0; border-radius: 3rem 3rem 0 0; background: var(--ink); overflow: hidden; }
-.phone__screen { border-radius: 2.35rem 2.35rem 0 0; overflow: hidden; animation: pop 460ms var(--spring); }
+.phone { justify-self: center; width: min(100%, 20rem); padding: 0.7rem; border-radius: 3rem; background: var(--ink); }
+.phone__screen { border-radius: 2.35rem; overflow: hidden; animation: pop 460ms var(--spring); }
 .phone__screen img { width: 100%; }
 @keyframes pop { from { transform: translateY(2.5rem) scale(0.94); } }
 
@@ -517,7 +517,7 @@ summary::-webkit-details-marker { display: none; }
   .tabs4__nav { display: flex; justify-content: space-between; }
   .tabs4__nav button { padding-inline: 0.7rem; font-size: var(--text-sm); }
   .tabs4__nav button[aria-selected="true"] { padding-inline: 1rem; }
-  .phone { height: 30rem; }
+  .phone { margin-top: 1rem; width: min(100%, 18rem); }
   .extras__grid { grid-template-columns: 1fr; }
   .extra, .extra:nth-child(-n + 2) { grid-column: auto; min-height: 11rem; }
   .peek li:nth-child(even) { margin-left: 0; }
