@@ -285,8 +285,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .effects[inert] { opacity: 0.4; }
 .wall__window { position: relative; height: clamp(30rem, 82vh, 48rem); margin-top: 2.5rem; perspective: 1400px; overflow: hidden; }
 .wall__plane, .ring { position: absolute; inset: 0; transition: opacity 500ms ease, transform 900ms var(--ease); }
-.wall__plane { display: flex; justify-content: center; gap: 1.1rem; transform-style: preserve-3d; }
-.wall__column { flex: none; width: clamp(9rem, 17.5vw, 16rem); transition: transform 900ms var(--ease); transform-style: preserve-3d; }
+.wall__plane { display: flex; justify-content: center; gap: 1.1rem; }
+.wall__column { flex: none; width: clamp(9rem, 17.5vw, 16rem); transition: transform 900ms var(--ease); }
 .wall__loop { display: grid; gap: 1.1rem; padding-bottom: 1.1rem; }
 .wall__loop img { width: 100%; border-radius: 1.5rem; }
 .wall.is-visible .wall__loop { animation: climb var(--speed) linear infinite; }
@@ -300,7 +300,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .wall[data-effect="tilt"] .wall__plane { transform: rotateX(24deg) rotateZ(-9deg) scale(1.28); }
 .wall[data-effect="fan"] .wall__column { transform: translateY(calc(var(--c) * var(--c) * 1.4rem)) rotate(calc(var(--c) * 4deg)); }
 .wall[data-effect="deep"] .wall__plane { transform: scale(1.12); }
-.wall[data-effect="deep"] .wall__column { transform: rotateY(calc(var(--c) * -14deg)) translateZ(calc(var(--c) * var(--c) * 1.6rem)); }
+.wall[data-effect="deep"] .wall__column { transform: perspective(60rem) rotateY(calc(var(--c) * -13deg)) scale(calc(1 + var(--c) * var(--c) * 0.035)); }
 .wall[data-effect="slant"] .wall__plane { transform: skewY(-9deg) scale(1.16); }
 
 .ring { --radius: clamp(20rem, 46vw, 40rem); transform-style: preserve-3d; transform: translateZ(calc(var(--radius) * -0.35)) rotateX(-4deg); transition: opacity 500ms ease; opacity: 0; visibility: hidden; }
