@@ -31,6 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # A release runs on its tag, but the site always comes from master.
+          ref: master
           sparse-checkout: website
 
       - name: Snapshot release data

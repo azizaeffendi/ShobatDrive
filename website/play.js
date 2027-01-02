@@ -42,7 +42,7 @@
     let eating = false;
 
     const say = (text) => {
-      bubble.textContent = text;
+      bubble.textContent = window.shobatI18n.translate(text);
       if (reducedMotion.matches) return;
       bubble.animate(
         [{ transform: "scale(0.7) rotate(-5deg)" }, { transform: "scale(1.06) rotate(1deg)", offset: 0.6 }, { transform: "none" }],
@@ -221,7 +221,7 @@
     const setPaused = (next) => {
       paused = next;
       wall.classList.toggle("is-paused", paused);
-      pause.textContent = paused ? "Play" : "Pause";
+      pause.textContent = window.shobatI18n.translate(paused ? "Play" : "Pause");
       pause.setAttribute("aria-pressed", String(paused));
     };
 
@@ -357,9 +357,5 @@
     wireIcons();
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  } else {
-    start();
-  }
+  window.shobatI18n.ready.then(start);
 })();

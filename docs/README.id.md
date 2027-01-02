@@ -66,6 +66,9 @@ drive yang sama.
 
 ## Instal
 
+Baru di sini? [Tutorial interaktif](https://azizaeffendi.github.io/ShobatDrive/guide/?lang=id) memandu Anda dari
+memasang sampai memulihkan file dalam delapan pelajaran singkat.
+
 ### Windows
 
 Unduh `ShobatDrive-<version>.msi` / `ShobatDrive-<version>.exe` dari [halaman rilis](../../../releases) lalu

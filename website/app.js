@@ -27,8 +27,9 @@
     { abi: "universal", match: /-universal-release\.apk$/i, hint: "Every architecture in one larger file" },
   ];
 
-  const numberFormat = new Intl.NumberFormat();
-  const dateFormat = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
+  const { language, ready: translated, translate: T } = window.shobatI18n;
+  const numberFormat = new Intl.NumberFormat(language);
+  const dateFormat = new Intl.DateTimeFormat(language, { day: "numeric", month: "short", year: "numeric" });
 
   const formatSize = (bytes) => {
     const mb = bytes / 1048576;
@@ -210,7 +211,7 @@
     item.classList.add("is-missing");
     link.href = `${RELEASES_PAGE}/latest`;
     link.setAttribute("aria-disabled", "true");
-    setText('[data-slot="file"]', MISSING_TEXT, item);
+    setText('[data-slot="file"]', T(MISSING_TEXT), item);
     setText('[data-slot="size"]', "", item);
     item.querySelectorAll('[data-needs-data]').forEach(collapse);
   };
@@ -236,7 +237,7 @@
     if (hint) {
       const note = document.createElement("span");
       note.className = "variant__hint";
-      note.textContent = hint;
+      note.textContent = T(hint);
       anchor.append(note);
     }
     item.append(anchor);
@@ -284,7 +285,7 @@
     clearMissing(item, link);
     link.href = found.asset.url;
 
-    const olderNote = latest && found.release.tag !== latest.tag ? ` · from ${found.release.tag}` : "";
+    const olderNote = latest && found.release.tag !== latest.tag ? ` · ${T("from")} ${found.release.tag}` : "";
     setText('[data-slot="file"]', found.asset.name, item);
     setText('[data-slot="size"]', `${formatSize(found.asset.size)}${olderNote}`, item);
     setText('[data-slot="count"]', numberFormat.format(sumDownloads(releases, spec.family)), item);
@@ -386,17 +387,17 @@
         if (!code) return;
         try {
           await navigator.clipboard.writeText(code.textContent.trim());
-          settle("Copied", "#i-check", true);
+          settle(T("Copied"), "#i-check", true);
         } catch {
           const range = document.createRange();
           range.selectNodeContents(code);
           const selection = window.getSelection();
           selection.removeAllRanges();
           selection.addRange(range);
-          settle("Press Ctrl+C", "#i-copy", false);
+          settle(T("Press Ctrl+C"), "#i-copy", false);
         }
         clearTimeout(timer);
-        timer = setTimeout(() => settle("Copy", "#i-copy", false), 1800);
+        timer = setTimeout(() => settle(T("Copy"), "#i-copy", false), 1800);
       });
     });
   };
@@ -500,9 +501,5 @@
     if (!hadSnapshot) giveUp();
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  } else {
-    start();
-  }
+  translated.then(start);
 })();

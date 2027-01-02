@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="preload" href="data/releases.json" as="fetch" type="application/json" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
+<script src="i18n.js"></script>
 <script src="app.js" defer></script>
 <script src="play.js" defer></script>
 <script type="application/ld+json">
@@ -102,10 +103,12 @@
       <a class="bar__link bar__link--section" href="#app">The app</a>
       <a class="bar__link bar__link--section" href="#route">How it works</a>
       <a class="bar__link bar__link--section" href="#wall">Gallery</a>
+      <a class="bar__link bar__link--section" href="guide/">Tutorial</a>
       <a class="bar__link" href="https://github.com/azizaeffendi/ShobatDrive">
         <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
         <span class="bar__link-label">Source</span>
       </a>
+      <div class="lang" data-language></div>
       <a class="key key--rose key--small bar__cta" href="#download">Download</a>
     </nav>
   </div>
@@ -174,6 +177,7 @@
           <span>Download for Android</span>
         </a>
         <a class="textlink" href="#download">Windows, macOS and Linux</a>
+        <a class="textlink" href="guide/">New here? Take the tutorial</a>
         <p class="hero__meta"><span data-hero-meta>Free and open source</span></p>
       </div>
     </div>
@@ -548,6 +552,7 @@
       <div class="start__intro">
         <h2 class="section-title" id="start-title">Running in four steps.</h2>
         <p class="section-lede">You need a Telegram account and a pair of API credentials, which Telegram hands out for free.</p>
+        <a class="key key--white key--large start__guide" href="guide/">Practice it with Sobat</a>
       </div>
       <ol class="steps">
         <li class="step">
@@ -610,6 +615,7 @@
       <img class="foot__mark" src="assets/icon-192.png" width="96" height="96" alt="" loading="lazy">
     </div>
     <ul class="foot__links">
+      <li><a href="guide/">Tutorial</a></li>
       <li><a href="https://github.com/azizaeffendi/ShobatDrive">Source code</a></li>
       <li><a href="https://github.com/azizaeffendi/ShobatDrive/releases">Releases</a></li>
       <li><a href="https://github.com/azizaeffendi/ShobatDrive/issues">Report an issue</a></li>

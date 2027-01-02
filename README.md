@@ -64,6 +64,9 @@ transfers and the entire UI layer, and all of them browse the same drive.
 
 ## Install
 
+New here? The [interactive tutorial](https://azizaeffendi.github.io/ShobatDrive/guide/) walks you from
+installing to restoring your files in eight short lessons.
+
 ### Windows
 
 Download `ShobatDrive-<version>.msi` (or `ShobatDrive-<version>.exe`) from the

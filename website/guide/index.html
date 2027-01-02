@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShobatDrive tutorial · Learn it in eight bites</title>
+<meta name="description" content="Install ShobatDrive, sign in with Telegram, upload, encrypt and restore your files. Eight short lessons with practice screens you can press.">
+<meta name="theme-color" content="#ffdca3">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://azizaeffendi.github.io/ShobatDrive/guide/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ShobatDrive">
+<meta property="og:title" content="ShobatDrive tutorial · Learn it in eight bites">
+<meta property="og:description" content="Install ShobatDrive, sign in with Telegram, upload, encrypt and restore your files. Eight short lessons with practice screens you can press.">
+<meta property="og:url" content="https://azizaeffendi.github.io/ShobatDrive/guide/">
+<meta property="og:image" content="https://azizaeffendi.github.io/ShobatDrive/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="guide.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../i18n.js"></script>
+<script src="guide.js" defer></script>
+</head>
+<body class="guide">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M0 3.449 9.75 2.1v9.451H0zm10.949-1.501L24 0v11.4H10.949zM0 12.6h9.75v9.451L0 20.699zm10.949 0H24V24l-13.051-1.801z"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></symbol>
+  <symbol id="i-macos" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar__inner">
+    <a class="brand" href="../" aria-label="ShobatDrive home">
+      <img class="brand__mark" src="../assets/icon-64.png" width="36" height="36" alt="">
+      <span class="brand__name">ShobatDrive</span>
+    </a>
+    <nav class="bar__end" aria-label="Primary">
+      <a class="bar__link bar__link--section" href="#lessons">Lessons</a>
+      <a class="bar__link bar__link--section" href="#help">Help</a>
+      <div class="lang" data-language></div>
+      <a class="key key--rose key--small bar__cta" href="../#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ghero" aria-labelledby="guide-title">
+    <div class="wrap ghero__grid">
+      <div>
+        <h1 class="ghero__title" id="guide-title">Learn it in eight bites.</h1>
+        <p class="ghero__lede">Eight short lessons, from installing to getting everything back. Press the practice screens: nothing in them is real, so nothing can break.</p>
+        <a class="key key--ink key--large" href="#bite-1" data-first>Take the first bite</a>
+      </div>
+      <div class="ghero__stage" aria-hidden="true">
+        <div class="buddy" data-hero-buddy>
+          <svg class="buddy__back" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+            <ellipse cx="200" cy="392" rx="138" ry="16" fill="#2A1B45" opacity=".14"/>
+            <rect x="78" y="88" width="244" height="64" rx="32" fill="#8E3F86"/>
+            <rect x="92" y="100" width="216" height="52" rx="26" fill="#3A1F52"/>
+          </svg>
+          <svg class="buddy__front" viewBox="0 0 400 420" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="b-body" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FF8DA6"/><stop offset=".5" stop-color="#D99BFA"/><stop offset="1" stop-color="#FFC877"/>
+              </linearGradient>
+              <linearGradient id="b-gloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF" stop-opacity=".62"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g id="sobat">
+            <rect x="112" y="356" width="58" height="40" rx="20" fill="#C77BE0"/>
+            <rect x="230" y="356" width="58" height="40" rx="20" fill="#F0AE62"/>
+            <path class="buddy__arm buddy__arm--left" d="M52 246 C18 248 12 288 28 306" fill="none" stroke="#F587A6" stroke-width="24" stroke-linecap="round"/>
+            <path class="buddy__arm buddy__arm--right" d="M348 246 C382 244 390 206 376 186" fill="none" stroke="#F7BE82" stroke-width="24" stroke-linecap="round"/>
+            <path d="M46 168 C46 146 62 132 84 132 H316 C338 132 354 146 354 168 V288 C354 344 318 378 262 378 H138 C82 378 46 344 46 288Z" fill="url(#b-body)"/>
+            <path d="M66 172 C66 158 76 150 90 150 H310 C324 150 334 158 334 172 V196 C250 218 150 218 66 196Z" fill="url(#b-gloss)"/>
+            <g class="buddy__eyes">
+              <ellipse cx="146" cy="226" rx="27" ry="31" fill="#FFF"/><ellipse cx="254" cy="226" rx="27" ry="31" fill="#FFF"/>
+              <g class="buddy__pupils" data-pupils>
+                <circle cx="146" cy="228" r="15" fill="#2A1B45"/><circle cx="254" cy="228" r="15" fill="#2A1B45"/>
+                <circle cx="151" cy="222" r="5" fill="#FFF"/><circle cx="259" cy="222" r="5" fill="#FFF"/>
+              </g>
+            </g>
+            <ellipse cx="102" cy="268" rx="17" ry="11" fill="#FF6F92" opacity=".5"/><ellipse cx="298" cy="268" rx="17" ry="11" fill="#FF8A6B" opacity=".5"/>
+            <path class="buddy__mouth" d="M172 264 Q200 294 228 264 Q200 278 172 264Z" fill="#2A1B45" stroke="#2A1B45" stroke-width="7" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <img class="buddy__badge" src="../assets/icon-192.png" width="64" height="64" alt="">
+        </div>
+        <span class="crumb crumb--1"><img src="../assets/photos/orange-puffer.webp" alt="" width="150" height="200"></span>
+        <span class="crumb crumb--2"><img src="../assets/tiles/pdf.svg" alt="" width="150" height="190"></span>
+        <span class="crumb crumb--3"><img src="../assets/photos/bubbles.webp" alt="" width="150" height="200"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons" aria-label="Lessons">
+    <ol class="bites">
+      <li class="bite bite--rose" id="bite-1" data-bite="get">
+        <div class="bite__copy">
+          <h2 class="bite__title">Grab the app</h2>
+          <p class="bite__lede">Pick your device. The file is free and comes straight from GitHub.</p>
+          <div class="devices" role="tablist" aria-label="Your device" data-devices>
+            <button class="key key--white key--small" type="button" role="tab" id="d-android" aria-controls="dp-android" aria-selected="true" data-device="android"><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg>Android</button>
+            <button class="key key--white key--small" type="button" role="tab" id="d-windows" aria-controls="dp-windows" aria-selected="false" tabindex="-1" data-device="windows"><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg>Windows</button>
+            <button class="key key--white key--small" type="button" role="tab" id="d-macos" aria-controls="dp-macos" aria-selected="false" tabindex="-1" data-device="macos"><svg class="icon" aria-hidden="true"><use href="#i-macos"/></svg>macOS</button>
+            <button class="key key--white key--small" type="button" role="tab" id="d-linux" aria-controls="dp-linux" aria-selected="false" tabindex="-1" data-device="linux"><svg class="icon" aria-hidden="true"><use href="#i-linux"/></svg>Linux</button>
+          </div>
+          <div class="device" role="tabpanel" id="dp-android" aria-labelledby="d-android">
+          <h3 class="device__name">Android</h3>
+          <ol class="bite__steps">
+            <li>Download the <strong>arm64-v8a</strong> APK. It fits almost every phone.</li>
+            <li>Open it. If Android asks, allow your browser to install apps.</li>
+            <li>Tap Install, then Open.</li>
+          </ol>
+          <p class="bite__tip">Not sure which APK? The universal one runs everywhere, it is just bigger.</p>
+          </div>
+          <div class="device" role="tabpanel" id="dp-windows" aria-labelledby="d-windows">
+          <h3 class="device__name">Windows</h3>
+          <ol class="bite__steps">
+            <li>Download the .msi file and open it.</li>
+            <li>If Windows shows a blue warning, choose <strong>More info</strong>, then <strong>Run anyway</strong>. The app is not code-signed yet.</li>
+            <li>ShobatDrive lands in your Start menu. No admin password needed.</li>
+          </ol>
+          
+          </div>
+          <div class="device" role="tabpanel" id="dp-macos" aria-labelledby="d-macos">
+          <h3 class="device__name">macOS</h3>
+          <ol class="bite__steps">
+            <li>Download the .dmg and drag ShobatDrive to Applications. It needs an Apple Silicon Mac.</li>
+            <li><span>Open Terminal and run this once, because the app is not signed with an Apple Developer ID:</span><div class="cmd"><code tabindex="0">xattr -dr com.apple.quarantine /Applications/ShobatDrive.app</code></div></li>
+            <li>Open ShobatDrive.</li>
+          </ol>
+          
+          </div>
+          <div class="device" role="tabpanel" id="dp-linux" aria-labelledby="d-linux">
+          <h3 class="device__name">Linux</h3>
+          <ol class="bite__steps">
+            <li>Download the AppImage.</li>
+            <li>Right-click it, open Properties and allow it to run as a program.</li>
+            <li>Double-click it.</li>
+          </ol>
+          <p class="bite__tip">On Ubuntu, Debian or Fedora you can also take the .deb or the .rpm.</p>
+          </div>
+          <p><a class="textlink" href="../#download">Go to the downloads</a></p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+      <li class="bite bite--sky" id="bite-2" data-bite="keys">
+        <div class="bite__copy">
+          <h2 class="bite__title">Fetch your two keys</h2>
+          <p class="bite__lede">Telegram gives everyone a free pair: an API ID and an API hash. They let ShobatDrive talk to Telegram in your name.</p>
+          <ol class="bite__steps">
+            <li>Open <a href="https://my.telegram.org">my.telegram.org</a> and sign in with your phone number. The code arrives inside Telegram, not by SMS.</li>
+            <li>Choose <strong>API development tools</strong>.</li>
+            <li>Fill in any app name and short name, then create the app.</li>
+            <li>Keep the page open. You need the api_id and api_hash next.</li>
+          </ol>
+          <p class="bite__tip">Treat the hash like a toothbrush. Never share it.</p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+      <li class="bite bite--mint" id="bite-3" data-bite="enter">
+        <div class="bite__copy">
+          <h2 class="bite__title">Hand the keys over</h2>
+          <p class="bite__lede">This happens once per device.</p>
+          <ol class="bite__steps">
+            <li>Open ShobatDrive and press <strong>Get started</strong>.</li>
+            <li>Type the <strong>API ID</strong>. It is only numbers.</li>
+            <li>Paste the <strong>API hash</strong>. It is the long one.</li>
+            <li>Press <strong>Continue</strong>.</li>
+          </ol>
+          <p class="bite__tip">The keys are stored encrypted on your device and only ever go to Telegram.</p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+      <li class="bite bite--orchid" id="bite-4" data-bite="signin">
+        <div class="bite__copy">
+          <h2 class="bite__title">Sign in</h2>
+          <p class="bite__lede">Same account as your Telegram. No new password to forget.</p>
+          <ol class="bite__steps">
+            <li>Enter your phone number with the country code and press <strong>Send code</strong>.</li>
+            <li>Telegram sends a code to your other devices. Type it in.</li>
+            <li>Rather scan? Press <strong>Sign in by QR code</strong> and scan it from the Telegram app.</li>
+            <li>If you use two-step verification, enter your Telegram password too.</li>
+          </ol>
+          <p class="bite__tip">Nobody from ShobatDrive will ever ask for your code. If someone does, they are fishing.</p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+      <li class="bite bite--apricot" id="bite-5" data-bite="diet">
+        <div class="bite__copy">
+          <h2 class="bite__title">Choose its diet</h2>
+          <p class="bite__lede">On Android, ShobatDrive backs up folders by itself. On a computer you feed it by hand, and that is the next bite.</p>
+          <ol class="bite__steps">
+            <li>Allow access to your files when the app asks.</li>
+            <li>Switch on the folders you want, such as <strong>Camera (DCIM)</strong> and <strong>Pictures</strong>.</li>
+            <li>Keep <strong>Wi-Fi only</strong> on if your data plan is small.</li>
+            <li>Press <strong>Finish setup</strong>.</li>
+          </ol>
+          <p class="bite__tip">Changed your mind? It is all in Settings, under Backup.</p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+      <li class="bite bite--rose" id="bite-6" data-bite="feed">
+        <div class="bite__copy">
+          <h2 class="bite__title">Feed it by hand</h2>
+          <p class="bite__lede">Any file, any size. Big ones are cut into parts and put back together later.</p>
+          <ol class="bite__steps">
+            <li>Open <strong>Files</strong> and press the plus button.</li>
+            <li>Choose <strong>Upload files</strong>, or make a <strong>New folder</strong> first.</li>
+            <li>On a computer you can also drag files straight into the window.</li>
+          </ol>
+          <p class="bite__tip">Try it: drag the snacks into Sobat, or just press them.</p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+      <li class="bite bite--sky" id="bite-7" data-bite="lock">
+        <div class="bite__copy">
+          <h2 class="bite__title">Lock the lunchbox</h2>
+          <p class="bite__lede">Encryption scrambles names and contents before anything leaves your device. It is optional, and worth it.</p>
+          <ol class="bite__steps">
+            <li>Open <strong>Settings</strong>, then <strong>Security</strong>.</li>
+            <li>Switch on <strong>Encrypt uploads</strong> and choose a recovery passphrase.</li>
+            <li>Add a hint that only helps you.</li>
+          </ol>
+          <p class="bite__tip">Nobody can reset a lost passphrase. Not us, not Telegram, not Sobat. Write it down somewhere safe.</p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+      <li class="bite bite--mint" id="bite-8" data-bite="back">
+        <div class="bite__copy">
+          <h2 class="bite__title">Get it all back</h2>
+          <p class="bite__lede">New phone? Lost laptop? The drive lives in your channel, so it follows you.</p>
+          <ol class="bite__steps">
+            <li>Install ShobatDrive on the new device and sign in to the same account.</li>
+            <li>Pick your drive from the list.</li>
+            <li>If it was encrypted, open <strong>Settings</strong>, <strong>Security</strong>, <strong>Restore encryption key</strong> and enter your passphrase.</li>
+          </ol>
+          <p class="bite__tip">Phone full? <strong>Free up space</strong> clears local copies. The ones in your drive stay.</p>
+        </div>
+        <div class="bite__stage" data-stage></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="finale" id="finale" aria-labelledby="finale-title" data-finale>
+    <div class="wrap finale__card">
+      <svg class="finale__sobat" viewBox="0 0 400 420" aria-hidden="true"><use href="#sobat"/></svg>
+      <div>
+        <h2 class="section-title" id="finale-title" tabindex="-1">Certified file feeder.</h2>
+        <p class="finale__text">Sobat is full, your files have a home, and you know the way back in.</p>
+        <div class="finale__actions">
+          <a class="key key--rose key--large" href="../#download">Get ShobatDrive</a>
+          <button class="key key--white key--large" type="button" data-restart>Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="help" aria-labelledby="help-title">
+    <div class="wrap faq__grid">
+      <h2 class="section-title" id="help-title">If Sobat gets the hiccups.</h2>
+      <div class="faq__list">
+        <details class="qa">
+          <summary>The code never arrives.<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>Look in the Telegram app on your phone or computer first, because codes go there before SMS. Still nothing? Press <strong>Resend code</strong>.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Telegram is blocked on my network.<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>On the keys screen, press <strong>Set up a proxy</strong> and add one. You can change it later in Settings, under Advanced.</p></div>
+        </details>
+        <details class="qa">
+          <summary>my.telegram.org will not create my app.<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>Try another browser, switch off your VPN and ad blocker, and use only letters in the short name. If it still fails, wait a few hours and try again.</p></div>
+        </details>
+        <details class="qa">
+          <summary>I forgot my recovery passphrase.<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>Check the hint you saved. A device that can still open your files can set a new passphrase in Settings, under Security. Without either, encrypted files stay locked.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Can I open the channel in Telegram?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>Yes, but do not edit or delete messages there. ShobatDrive rebuilds your drive from them.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Sobat looks worried.<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>Something failed to upload. Check your connection and press <strong>Retry</strong>.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <ul class="foot__links">
+      <li><a href="../">Home</a></li>
+      <li><a href="https://github.com/azizaeffendi/ShobatDrive">Source code</a></li>
+      <li><a href="https://github.com/azizaeffendi/ShobatDrive/issues">Report an issue</a></li>
+    </ul>
+    <p class="foot__fine">The practice screens are drawings. They never ask for, store or send anything.</p>
+    <p class="foot__fine">ShobatDrive is an independent project, not affiliated with or endorsed by Telegram.</p>
+  </div>
+</footer>
+
+<div class="dock" data-dock hidden>
+  <svg class="dock__sobat" viewBox="0 0 400 420" aria-hidden="true"><use href="#sobat"/></svg>
+  <p class="dock__says" data-says aria-live="polite"></p>
+  <ol class="dock__bites" data-dock-bites aria-label="Your progress"></ol>
+</div>
+</body>
+</html>
