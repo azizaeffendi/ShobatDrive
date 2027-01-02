@@ -19,6 +19,7 @@ internal fun OnboardingPage(
     iconPainter: Painter? = null,
     title: String,
     description: String,
+    illustration: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
@@ -26,7 +27,7 @@ internal fun OnboardingPage(
             .fillMaxWidth()
             .padding(horizontal = PAGE_PADDING, vertical = PAGE_VERTICAL_PADDING)
     ) {
-        HeroShape(icon = icon, iconPainter = iconPainter)
+        if (illustration != null) illustration() else HeroShape(icon = icon, iconPainter = iconPainter)
         Spacer(Modifier.height(24.dp))
         StepTitle(title = title, description = description)
         Spacer(Modifier.height(28.dp))

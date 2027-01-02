@@ -22,10 +22,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.azizaeffendi.shobatdrive.presentation.settings.SettingsSectionType
+import com.azizaeffendi.shobatdrive.presentation.theme.Accent
+import com.azizaeffendi.shobatdrive.presentation.theme.softTone
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
+    val tone = Accent.at(section.ordinal).softTone()
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -37,7 +41,7 @@ internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
             modifier = Modifier
                 .size(40.dp)
                 .background(
-                    color = MaterialTheme.colorScheme.primaryContainer,
+                    color = tone.badge,
                     shape = CircleShape
                 ),
             contentAlignment = Alignment.Center
@@ -46,7 +50,7 @@ internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
                 imageVector = section.icon,
                 contentDescription = null,
                 modifier = Modifier.size(22.dp),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer
+                tint = tone.content
             )
         }
 

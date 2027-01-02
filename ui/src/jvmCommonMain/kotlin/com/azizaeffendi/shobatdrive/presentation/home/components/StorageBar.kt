@@ -14,8 +14,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.azizaeffendi.shobatdrive.domain.model.StorageSlice
 import com.azizaeffendi.shobatdrive.presentation.components.chartColor
+import com.azizaeffendi.shobatdrive.presentation.components.popIn
 
-/** Every slice keeps a sliver, so nothing vanishes entirely. */
+/** Every slice keeps a sliver, so nothing vanishes entirely. The slices bounce in one by one. */
 @Composable
 internal fun StorageBar(
     slices: List<StorageSlice>,
@@ -28,13 +29,14 @@ internal fun StorageBar(
             .height(BAR_HEIGHT),
         horizontalArrangement = Arrangement.spacedBy(BAR_GAP)
     ) {
-        slices.forEach { slice ->
+        slices.forEachIndexed { index, slice ->
             val fraction = (slice.totalBytes.toFloat() / totalBytes).coerceAtLeast(MIN_SLICE)
 
             Box(
                 modifier = Modifier
                     .weight(fraction)
                     .fillMaxHeight()
+                    .popIn(index)
                     .clip(CircleShape)
                     .background(slice.category.chartColor())
             )
@@ -42,7 +44,7 @@ internal fun StorageBar(
     }
 }
 
-private val BAR_HEIGHT = 14.dp
+private val BAR_HEIGHT = 20.dp
 private val BAR_GAP = 3.dp
 
 private const val MIN_SLICE = 0.02f

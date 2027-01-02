@@ -1,14 +1,16 @@
 package com.azizaeffendi.shobatdrive.presentation.home.components
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Modifier
 import com.azizaeffendi.shobatdrive.presentation.collection.CollectionType
 import com.azizaeffendi.shobatdrive.presentation.common.Formatters
-import com.azizaeffendi.shobatdrive.presentation.common.add
-import com.azizaeffendi.shobatdrive.presentation.components.GroupedList
+import com.azizaeffendi.shobatdrive.presentation.components.popIn
+import com.azizaeffendi.shobatdrive.presentation.theme.Accent
+import com.azizaeffendi.shobatdrive.presentation.theme.softTone
 import com.azizaeffendi.shobatdrive.resources.Res
 import com.azizaeffendi.shobatdrive.resources.collection_offline_on_device
 import com.azizaeffendi.shobatdrive.resources.home_active_transfers
@@ -29,57 +31,77 @@ internal fun CollectionLinks(
     onOpenTransfers: () -> Unit,
     onOpenTrash: () -> Unit
 ) {
-    GroupedList(horizontalPadding = 0.dp) {
-        CollectionType.entries.forEach { collection ->
-            val visible = when (collection) {
-                CollectionType.ARCHIVED -> showArchived
-                CollectionType.HIDDEN -> showHidden
-                else -> true
-            }
+    val collections = CollectionType.entries.filter { collection ->
+        when (collection) {
+            CollectionType.ARCHIVED -> showArchived
+            CollectionType.HIDDEN -> showHidden
+            else -> true
+        }
+    }
 
-            add(visible = visible) {
-                CollectionRow(
-                    icon = collection.icon,
-                    title = stringResource(collection.titleRes),
-                    subtitle = if (
-                        collection == CollectionType.AVAILABLE_OFFLINE && offlineBytes > 0
-                    ) {
-                        stringResource(
-                            Res.string.collection_offline_on_device,
-                            Formatters.bytes(offlineBytes)
+    TileGrid(
+        count = collections.size + EXTRA_TILES,
+        modifier = Modifier.animateContentSize()
+    ) { index, modifier ->
+        val tile = modifier.popIn(index)
+
+        when (val collection = collections.getOrNull(index)) {
+            null -> if (index == collections.size) {
+                SoftTile(
+                    icon = Icons.Filled.SwapVert,
+                    title = stringResource(Res.string.home_transfer_history),
+                    subtitle = if (activeTransferCount > 0) {
+                        pluralStringResource(
+                            Res.plurals.home_active_transfers,
+                            activeTransferCount,
+                            activeTransferCount
                         )
                     } else {
-                        stringResource(collection.subtitleRes)
+                        stringResource(Res.string.home_transfer_history_subtitle)
                     },
-                    onClick = { onOpenCollection(collection) }
+                    tone = Accent.SKY.softTone(),
+                    onClick = onOpenTransfers,
+                    modifier = tile
+                )
+            } else {
+                SoftTile(
+                    icon = Icons.Filled.Delete,
+                    title = stringResource(Res.string.trash),
+                    subtitle = stringResource(Res.string.home_deleted_files_kept_removal),
+                    tone = Accent.ROSE.softTone(),
+                    onClick = onOpenTrash,
+                    modifier = tile
                 )
             }
-        }
 
-        add {
-            CollectionRow(
-                icon = Icons.Filled.SwapVert,
-                title = stringResource(Res.string.home_transfer_history),
-                subtitle = if (activeTransferCount > 0) {
-                    pluralStringResource(
-                        Res.plurals.home_active_transfers,
-                        activeTransferCount,
-                        activeTransferCount
+            else -> SoftTile(
+                icon = collection.icon,
+                title = stringResource(collection.titleRes),
+                subtitle = if (
+                    collection == CollectionType.AVAILABLE_OFFLINE && offlineBytes > 0
+                ) {
+                    stringResource(
+                        Res.string.collection_offline_on_device,
+                        Formatters.bytes(offlineBytes)
                     )
                 } else {
-                    stringResource(Res.string.home_transfer_history_subtitle)
+                    stringResource(collection.subtitleRes)
                 },
-                onClick = onOpenTransfers
-            )
-        }
-
-        add {
-            CollectionRow(
-                icon = Icons.Filled.Delete,
-                title = stringResource(Res.string.trash),
-                subtitle = stringResource(Res.string.home_deleted_files_kept_removal),
-                onClick = onOpenTrash
+                tone = collection.accent.softTone(),
+                onClick = { onOpenCollection(collection) },
+                modifier = tile
             )
         }
     }
 }
+
+private val CollectionType.accent: Accent
+    get() = when (this) {
+        CollectionType.FAVORITES -> Accent.APRICOT
+        CollectionType.AVAILABLE_OFFLINE -> Accent.MINT
+        CollectionType.ARCHIVED -> Accent.ORCHID
+        CollectionType.HIDDEN -> Accent.APRICOT
+    }
+
+/** Transfers and trash, which are not collections. */
+private const val EXTRA_TILES = 2

@@ -1,6 +1,7 @@
 package com.azizaeffendi.shobatdrive.presentation.home.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -8,28 +9,18 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.CloudOff
-import androidx.compose.material.icons.filled.CloudSync
-import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -42,14 +33,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.azizaeffendi.shobatdrive.domain.model.BackupHold
 import com.azizaeffendi.shobatdrive.domain.model.BackupSessionStatus
 import com.azizaeffendi.shobatdrive.presentation.common.AgeBucket
 import com.azizaeffendi.shobatdrive.presentation.common.Formatters
+import com.azizaeffendi.shobatdrive.presentation.components.sobat.Sobat
+import com.azizaeffendi.shobatdrive.presentation.components.sobat.SobatMood
 import com.azizaeffendi.shobatdrive.presentation.home.HomeUiState
+import com.azizaeffendi.shobatdrive.presentation.theme.Accent
+import com.azizaeffendi.shobatdrive.presentation.theme.softTone
 import com.azizaeffendi.shobatdrive.resources.Res
 import com.azizaeffendi.shobatdrive.resources.app_backed_up
 import com.azizaeffendi.shobatdrive.resources.backup_age_days
@@ -110,33 +104,30 @@ internal fun BackupCard(
         val transfersRunning = idle && state.transferProgress.count > 0
         val transfersFailedOnly = idle && !transfersRunning && state.failedTransferCount > 0
 
-        val statusIcon = when {
-            state.rebuilding -> Icons.Filled.CloudSync
-            transfersRunning -> Icons.Filled.SwapVert
-            transfersFailedOnly -> Icons.Outlined.ErrorOutline
-            state.failedCount > 0 -> Icons.Outlined.ErrorOutline
-            state.activeBackup?.status == BackupSessionStatus.PAUSED -> Icons.Filled.CloudSync
-            state.activeBackup?.status == BackupSessionStatus.RUNNING -> Icons.Filled.CloudUpload
-            state.pendingCount > 0 -> Icons.Filled.CloudUpload
-            state.offline -> Icons.Filled.CloudOff
-            else -> Icons.Filled.CloudDone
+        val status = state.activeBackup?.status
+        val alert = transfersFailedOnly || (idle && state.failedCount > 0)
+        val mood = when {
+            state.rebuilding || transfersRunning -> SobatMood.WORKING
+            status == BackupSessionStatus.RUNNING && state.backupHold == null -> SobatMood.WORKING
+            status != null || state.offline -> SobatMood.SLEEPY
+            alert -> SobatMood.WORRIED
+            else -> SobatMood.HAPPY
         }
 
-        val alert = transfersFailedOnly || (idle && state.failedCount > 0)
-        val accent = if (alert) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-        val surface = MaterialTheme.colorScheme.surfaceContainer
-        val tint = MaterialTheme.colorScheme.primary
+        val (from, to) = when (mood) {
+            SobatMood.HAPPY -> Accent.SKY to Accent.ORCHID
+            SobatMood.WORKING -> Accent.ORCHID to Accent.ROSE
+            SobatMood.SLEEPY -> Accent.ORCHID to Accent.SKY
+            SobatMood.WORRIED -> Accent.APRICOT to Accent.ROSE
+        }
+        val start by animateColorAsState(from.softTone().container, label = "heroStart")
+        val end by animateColorAsState(to.softTone().container, label = "heroEnd")
 
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    Brush.linearGradient(
-                        listOf(
-                            tint.copy(alpha = 0.18f).compositeOver(surface),
-                            tint.copy(alpha = 0.05f).compositeOver(surface)
-                        )
-                    )
+                    Brush.linearGradient(listOf(start, end))
                 )
                 .then(
                     if (transfersRunning) {
@@ -148,21 +139,7 @@ internal fun BackupCard(
                 .padding(20.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .background(accent.copy(alpha = 0.16f), MaterialTheme.shapes.medium)
-                ) {
-                    Icon(
-                        imageVector = statusIcon,
-                        contentDescription = null,
-                        tint = accent
-                    )
-                }
-
-                Spacer(Modifier.width(16.dp))
-                Column {
+                Column(Modifier.weight(1f)) {
                     Text(
                         text = when {
                             state.activeBackup?.status == BackupSessionStatus.RUNNING ->
@@ -206,7 +183,7 @@ internal fun BackupCard(
 
                             else -> stringResource(Res.string.app_backed_up)
                         },
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onSurface
                     )
 
@@ -244,6 +221,9 @@ internal fun BackupCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+
+                Spacer(Modifier.width(12.dp))
+                Sobat(mood = mood, modifier = Modifier.width(SOBAT_WIDTH))
             }
 
             HeroTransfers(
@@ -368,6 +348,8 @@ internal fun BackupCard(
         }
     }
 }
+
+private val SOBAT_WIDTH = 104.dp
 
 @Composable
 private fun backupFreshnessLabel(

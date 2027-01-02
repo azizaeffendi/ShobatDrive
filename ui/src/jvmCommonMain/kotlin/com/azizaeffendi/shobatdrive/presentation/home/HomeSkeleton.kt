@@ -18,9 +18,10 @@ import androidx.compose.ui.unit.dp
 import com.azizaeffendi.shobatdrive.presentation.collection.CollectionType
 import com.azizaeffendi.shobatdrive.presentation.components.skeleton.SkeletonBlock
 import com.azizaeffendi.shobatdrive.presentation.components.skeleton.rememberShimmerBrush
-import com.azizaeffendi.shobatdrive.presentation.home.components.CollectionRowSkeleton
 import com.azizaeffendi.shobatdrive.presentation.home.components.RecentTileSkeleton
 import com.azizaeffendi.shobatdrive.presentation.home.components.SectionHeaderSkeleton
+import com.azizaeffendi.shobatdrive.presentation.home.components.SoftTileSkeleton
+import com.azizaeffendi.shobatdrive.presentation.home.components.TileGrid
 import com.azizaeffendi.shobatdrive.resources.Res
 import com.azizaeffendi.shobatdrive.resources.common_loading
 import org.jetbrains.compose.resources.stringResource
@@ -85,14 +86,12 @@ fun HomeSkeleton(
         }
 
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                repeat(linkCount) { CollectionRowSkeleton(brush) }
-            }
+            TileGrid(count = linkCount) { _, tile -> SoftTileSkeleton(brush, tile) }
         }
     }
 }
 
 private const val EXTRA_LINKS = 2
 private const val RECENT_TILES = 4
-private val BACKUP_CARD_HEIGHT = 152.dp
-private val STORAGE_CARD_HEIGHT = 200.dp
+private val BACKUP_CARD_HEIGHT = 200.dp
+private val STORAGE_CARD_HEIGHT = 260.dp

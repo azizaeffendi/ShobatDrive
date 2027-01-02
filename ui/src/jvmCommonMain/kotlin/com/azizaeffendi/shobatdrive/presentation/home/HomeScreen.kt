@@ -5,8 +5,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +45,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -78,7 +75,11 @@ import com.azizaeffendi.shobatdrive.presentation.components.horizontalBleed
 import com.azizaeffendi.shobatdrive.presentation.components.horizontalFadingEdges
 import com.azizaeffendi.shobatdrive.presentation.components.keyboardCollection
 import com.azizaeffendi.shobatdrive.presentation.components.keyboardCollectionItem
+import com.azizaeffendi.shobatdrive.presentation.components.popIn
 import com.azizaeffendi.shobatdrive.presentation.components.rememberKeyboardCollection
+import com.azizaeffendi.shobatdrive.presentation.components.sobat.Sobat
+import com.azizaeffendi.shobatdrive.presentation.components.sobat.SobatMood
+import com.azizaeffendi.shobatdrive.presentation.components.squishClickable
 import com.azizaeffendi.shobatdrive.presentation.home.components.BackupCard
 import com.azizaeffendi.shobatdrive.presentation.home.components.CollectionLinks
 import com.azizaeffendi.shobatdrive.presentation.home.components.PendingSyncCard
@@ -88,6 +89,8 @@ import com.azizaeffendi.shobatdrive.presentation.navigation.LocalBottomBarInset
 import com.azizaeffendi.shobatdrive.presentation.platform.LocalPermissionRequester
 import com.azizaeffendi.shobatdrive.presentation.platform.LocalPlatformCapabilities
 import com.azizaeffendi.shobatdrive.presentation.preview.PreviewSequence
+import com.azizaeffendi.shobatdrive.presentation.theme.Accent
+import com.azizaeffendi.shobatdrive.presentation.theme.softTone
 import com.azizaeffendi.shobatdrive.resources.Res
 import com.azizaeffendi.shobatdrive.resources.app_name
 import com.azizaeffendi.shobatdrive.resources.files_add_files
@@ -322,21 +325,27 @@ fun HomeScreen(
                                 onAction = { onOpenCollection(CollectionType.FAVORITES) }
                             )
                             Spacer(Modifier.height(4.dp))
-                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                state.favoriteFolders.take(5).forEach { folder ->
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                state.favoriteFolders.take(5).forEachIndexed { index, folder ->
+                                    val tone = Accent.at(index).softTone()
+
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(MaterialTheme.shapes.medium)
-                                            .clickable(role = Role.Button) { onOpenFolder(folder.id) }
-                                            .padding(vertical = 8.dp, horizontal = 4.dp),
+                                            .popIn(index)
+                                            .squishClickable(
+                                                color = tone.container,
+                                                shape = MaterialTheme.shapes.extraLarge,
+                                                onClick = { onOpenFolder(folder.id) }
+                                            )
+                                            .padding(vertical = 12.dp, horizontal = 16.dp),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         FolderGlyph(icon = folder.icon)
                                         Spacer(Modifier.width(12.dp))
                                         Text(
                                             folder.name,
-                                            style = MaterialTheme.typography.bodyLarge,
+                                            style = MaterialTheme.typography.titleMedium,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis
                                         )
@@ -373,10 +382,12 @@ fun HomeScreen(
                                         Column(
                                             modifier = Modifier
                                                 .keyboardCollectionItem(recentKeyboard, index)
-                                                .width(112.dp)
-                                                .clip(MaterialTheme.shapes.large)
-                                                .background(MaterialTheme.colorScheme.surfaceContainer)
-                                                .clickable(role = Role.Button) {
+                                                .popIn(index)
+                                                .width(RECENT_TILE_WIDTH)
+                                                .squishClickable(
+                                                    color = Accent.at(index).softTone().container,
+                                                    shape = MaterialTheme.shapes.extraLarge
+                                                ) {
                                                     onOpenFile(
                                                         file.id,
                                                         PreviewSequence(
@@ -385,14 +396,14 @@ fun HomeScreen(
                                                         )
                                                     )
                                                 }
-                                                .padding(6.dp)
+                                                .padding(8.dp)
                                         ) {
                                             FileThumbnail(
                                                 file = file,
                                                 contentDescription = null,
                                                 modifier = Modifier
-                                                    .size(100.dp)
-                                                    .clip(MaterialTheme.shapes.medium)
+                                                    .size(RECENT_TILE_WIDTH - 16.dp)
+                                                    .clip(MaterialTheme.shapes.large)
                                             )
                                             Spacer(Modifier.height(6.dp))
                                             Text(
@@ -424,6 +435,7 @@ fun HomeScreen(
                                 slices = state.storage,
                                 onOpenAllFiles = onOpenAllFiles,
                                 onOpenCategory = onOpenCategory,
+                                showSobat = !capabilities.supportsAutoBackup,
                                 modifier = Modifier.focusable(
                                     enabled = LocalPlatformCapabilities.current.usesRemoteControl
                                 )
@@ -440,7 +452,12 @@ fun HomeScreen(
                                 title = stringResource(Res.string.files_nothing_here_yet),
                                 description = stringResource(Res.string.files_back_import_appear),
                                 actionLabel = stringResource(Res.string.files_add_files),
-                                onAction = onOpenAllFiles
+                                onAction = onOpenAllFiles,
+                                illustration = if (capabilities.supportsAutoBackup) {
+                                    null
+                                } else {
+                                    { Sobat(SobatMood.HAPPY, Modifier.width(SOBAT_WIDTH)) }
+                                }
                             )
                         }
                     }
@@ -473,3 +490,5 @@ fun HomeScreen(
 }
 
 private val AVATAR_SIZE = 32.dp
+private val SOBAT_WIDTH = 140.dp
+internal val RECENT_TILE_WIDTH = 128.dp

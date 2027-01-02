@@ -15,17 +15,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import com.azizaeffendi.shobatdrive.presentation.components.skeleton.SkeletonBlock
+import com.azizaeffendi.shobatdrive.presentation.home.RECENT_TILE_WIDTH
 
 @Composable
 internal fun RecentTileSkeleton(brush: Brush) {
     Column(
         modifier = Modifier
-            .width(112.dp)
-            .clip(MaterialTheme.shapes.large)
+            .width(RECENT_TILE_WIDTH)
+            .clip(MaterialTheme.shapes.extraLarge)
             .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(6.dp)
+            .padding(8.dp)
     ) {
-        SkeletonBlock(brush, Modifier.size(100.dp), MaterialTheme.shapes.medium)
+        SkeletonBlock(brush, Modifier.size(RECENT_TILE_WIDTH - 16.dp), MaterialTheme.shapes.large)
         Spacer(Modifier.height(6.dp))
         SkeletonBlock(brush, Modifier.fillMaxWidth(0.8f).height(12.dp))
     }

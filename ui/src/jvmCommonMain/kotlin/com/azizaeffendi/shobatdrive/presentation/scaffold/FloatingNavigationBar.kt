@@ -1,5 +1,6 @@
 package com.azizaeffendi.shobatdrive.presentation.scaffold
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.AbsoluteAlignment
@@ -23,11 +23,12 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import com.azizaeffendi.shobatdrive.presentation.DpRect
 import com.azizaeffendi.shobatdrive.presentation.components.glass.GlassBackdrop
 import com.azizaeffendi.shobatdrive.presentation.components.glass.GlassStyles
 import com.azizaeffendi.shobatdrive.presentation.components.glass.liquidGlass
 import com.azizaeffendi.shobatdrive.presentation.navigation.TopLevelDestination
-import com.azizaeffendi.shobatdrive.presentation.DpRect
+import com.azizaeffendi.shobatdrive.presentation.theme.softTone
 
 /** A single pill slides between items instead of each item drawing its own indicator. */
 @Composable
@@ -45,14 +46,19 @@ internal fun FloatingNavigationBar(
 
     val pillX by animateDpAsState(
         targetValue = selectedSlot?.left ?: 0.dp,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
+        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
         label = "pillX"
     )
 
     val pillWidth by animateDpAsState(
         targetValue = selectedSlot?.width ?: 0.dp,
-        animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
+        animationSpec = spring(dampingRatio = 0.62f, stiffness = Spring.StiffnessMediumLow),
         label = "pillWidth"
+    )
+
+    val pillColor by animateColorAsState(
+        targetValue = entries[selectedIndex].accent.softTone().badge,
+        label = "pillColor"
     )
 
     NavigationBarContainer(backdrop) {
@@ -70,15 +76,9 @@ internal fun FloatingNavigationBar(
                         .height(PILL_HEIGHT)
                         .then(
                             if (backdrop != null) {
-                                Modifier.liquidGlass(
-                                    backdrop,
-                                    GlassStyles.indicator(MaterialTheme.colorScheme.secondaryContainer)
-                                )
+                                Modifier.liquidGlass(backdrop, GlassStyles.indicator(pillColor))
                             } else {
-                                Modifier.background(
-                                    color = MaterialTheme.colorScheme.secondaryContainer,
-                                    shape = CircleShape
-                                )
+                                Modifier.background(color = pillColor, shape = CircleShape)
                             }
                         )
                 )

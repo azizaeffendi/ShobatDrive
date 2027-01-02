@@ -1,6 +1,5 @@
 package com.azizaeffendi.shobatdrive.presentation.scaffold
 
-import com.azizaeffendi.shobatdrive.presentation.navigation.TabSwitch
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -28,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
@@ -53,26 +53,28 @@ import androidx.window.core.layout.WindowSizeClass
 import com.azizaeffendi.shobatdrive.core.common.NotificationDestinations
 import com.azizaeffendi.shobatdrive.core.common.NotificationTarget
 import com.azizaeffendi.shobatdrive.core.files.PendingShare
+import com.azizaeffendi.shobatdrive.presentation.DpRect
+import com.azizaeffendi.shobatdrive.presentation.components.enterFromSideOnly
 import com.azizaeffendi.shobatdrive.presentation.components.glass.LocalLiquidGlass
 import com.azizaeffendi.shobatdrive.presentation.components.glass.glassSource
 import com.azizaeffendi.shobatdrive.presentation.components.glass.rememberGlassBackdrop
-import com.azizaeffendi.shobatdrive.presentation.components.enterFromSideOnly
 import com.azizaeffendi.shobatdrive.presentation.files.fab.FilesFabHost
 import com.azizaeffendi.shobatdrive.presentation.files.fab.FilesFabState
 import com.azizaeffendi.shobatdrive.presentation.files.fab.LocalFilesFab
+import com.azizaeffendi.shobatdrive.presentation.navigateTopLevel
 import com.azizaeffendi.shobatdrive.presentation.navigation.AppNavHost
 import com.azizaeffendi.shobatdrive.presentation.navigation.BottomBarHeight
 import com.azizaeffendi.shobatdrive.presentation.navigation.LocalBottomBarHeight
 import com.azizaeffendi.shobatdrive.presentation.navigation.Route
+import com.azizaeffendi.shobatdrive.presentation.navigation.TabSwitch
 import com.azizaeffendi.shobatdrive.presentation.navigation.TopLevelDestination
 import com.azizaeffendi.shobatdrive.presentation.navigation.hasOpenNote
+import com.azizaeffendi.shobatdrive.presentation.theme.softTone
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
-import com.azizaeffendi.shobatdrive.presentation.DpRect
-import com.azizaeffendi.shobatdrive.presentation.navigateTopLevel
 
 @Composable
 internal fun MainScaffold(
@@ -185,8 +187,14 @@ internal fun MainScaffold(
                     val selected =
                         currentDestination.belongsTo(destination, useRail)
 
+                    val tone = destination.accent.softTone()
+
                     NavigationRailItem(
                         selected = selected,
+                        colors = NavigationRailItemDefaults.colors(
+                            selectedIconColor = tone.content,
+                            indicatorColor = tone.badge
+                        ),
                         onClick = {
                             if (currentDestination?.hasRoute(destination.route::class) != true) {
                                 val from = TopLevelDestination.entries.indexOfFirst {
